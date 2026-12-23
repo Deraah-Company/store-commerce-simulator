@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>أكاديمية درعه — نظام التدريب التفاعلي (LMS)</title>
+  <title>أكاديمية درعه — محاكي شاشة المعارض (LMS)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -11,47 +11,37 @@
 </head>
 <body>
 
-  <!-- ==================== VIEW 1: MODERN LMS COURSE CARDS ==================== -->
+  <!-- ==================== VIEW 1: DARK SECTIONED LMS CARDS ==================== -->
   <div id="lmsDashboard" class="view-screen active">
     <header class="lms-nav">
       <div class="lms-brand">
         <img src="assets/deraah-logo.png" alt="DERAAH" class="lms-logo-img" />
         <div class="lms-brand-title">
           <h1>أكاديمية درعه</h1>
-          <span>محاكي شاشة المعارض • Store Commerce LMS</span>
+          <span>Store Commerce & Advanced System LMS</span>
         </div>
       </div>
 
       <div class="lms-nav-progress">
-        <strong id="navProgressText">0 / 15 مكتمل</strong>
+        <strong id="navProgressText">0 / 23 مكتمل</strong>
         <div class="lms-prog-track"><div class="lms-prog-fill" id="navProgressFill" style="width:0%"></div></div>
       </div>
     </header>
 
     <div class="lms-container">
-      <section class="lms-hero">
-        <div>
-          <h2>دورة شاشة المعارض التفاعلية</h2>
-          <p>اختر أي درس لمشاهدة الشرح السريع على النظام الفعلي، ثم اضغط «اختبار» لتطبيقه وإتمامه.</p>
+      <div class="lms-toolbar">
+        <div class="lms-search-box">
+          <span class="ico">🔍</span>
+          <input type="text" id="lmsSearchInput" placeholder="ابحث عن موضوع..." />
         </div>
-        <div class="lms-hero-stats">
-          <div class="hero-stat-box">
-            <strong id="statDone">0</strong>
-            <span>مكتمل</span>
-          </div>
-          <div class="hero-stat-box">
-            <strong id="statTotal">15</strong>
-            <span>درس تفاعلي</span>
-          </div>
-          <div class="hero-stat-box">
-            <strong id="statPct">0%</strong>
-            <span>الإنجاز</span>
-          </div>
+        <div class="lms-filters" id="statusFilters">
+          <button class="filter-pill active" data-status="all">الكل</button>
+          <button class="filter-pill" data-status="done">المكتمل</button>
+          <button class="filter-pill" data-status="todo">غير المكتمل</button>
         </div>
-      </section>
+      </div>
 
-      <div class="lms-filters" id="trackFilters"></div>
-      <div class="cards-grid" id="cardsGrid"></div>
+      <div id="sectionsContainer"></div>
     </div>
   </div>
 
@@ -75,11 +65,14 @@
     <div class="sim-stage-wrap">
       <div class="sc-window" id="scWindow">
         <div class="sc-win-titlebar">
-          <span>Store Commerce</span>
+          <span id="winTitleLabel">Store Commerce</span>
           <div class="sc-win-controls"><span>─</span><span>☐</span><span>✕</span></div>
         </div>
 
         <div id="scRoot" style="flex:1;display:flex;flex-direction:column;min-height:0;position:relative;overflow:hidden;"></div>
+
+        <!-- Pulsing Target Circle Ring -->
+        <div class="sim-pulse-ring" id="simPulseRing"></div>
 
         <!-- Animated Cursor -->
         <div class="sim-cursor" id="simCursor">
@@ -98,14 +91,10 @@
           </div>
         </div>
 
-        <!-- Practice Feedback Toast -->
         <div class="practice-toast" id="practiceToast" style="display:none"></div>
-
-        <!-- Clean End-of-Demo / Test-Passed Overlay -->
         <div class="sim-overlay-card" id="simOverlay" style="display:none"></div>
       </div>
 
-      <!-- Minimal Floating Caption Pill -->
       <div class="floating-caption" id="floatingCaption">
         <span class="caption-step-num" id="captionBadge">1 / 6</span>
         <span id="captionText">جاري تشغيل الشرح...</span>

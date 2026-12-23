@@ -11,19 +11,19 @@ window.DERAAH_CURRICULUM = {
   "tracks": [
     {
       "id": "shifts",
-      "title": "الورديات والإعداد",
+      "title": "الوردية والدخول",
       "icon": "clock",
       "description": ""
     },
     {
       "id": "home",
-      "title": "الاستعلامات والتقارير",
-      "icon": "search",
+      "title": "الصفحة الرئيسية",
+      "icon": "home",
       "description": ""
     },
     {
       "id": "sales",
-      "title": "حركة البيع والفواتير",
+      "title": "حركة البيع",
       "icon": "cart",
       "description": ""
     },
@@ -31,6 +31,12 @@ window.DERAAH_CURRICULUM = {
       "id": "returns",
       "title": "المرتجعات",
       "icon": "return",
+      "description": ""
+    },
+    {
+      "id": "advanced",
+      "title": "Advanced System",
+      "icon": "layers",
       "description": ""
     }
   ],
@@ -100,7 +106,8 @@ window.DERAAH_CURRICULUM = {
           "narration": "ستة، اضغط حفظ لفتح الوردية.",
           "hint": "اضغط حفظ أسفل الشاشة"
         }
-      ]
+      ],
+      "icon": "log-in"
     },
     {
       "id": "02-close-shift",
@@ -140,7 +147,8 @@ window.DERAAH_CURRICULUM = {
           "narration": "تلاتة، اضغط إغلاق الوردية ليطبع Z Report تلقائياً.",
           "hint": "اضغط إغلاق الوردية"
         }
-      ]
+      ],
+      "icon": "power"
     },
     {
       "id": "03-x-z-reports",
@@ -188,7 +196,8 @@ window.DERAAH_CURRICULUM = {
           "narration": "أربعة، أغلق الإيصال.",
           "hint": "اضغط إغلاق الإيصال"
         }
-      ]
+      ],
+      "icon": "file-text"
     },
     {
       "id": "04-password-and-printer",
@@ -280,7 +289,8 @@ window.DERAAH_CURRICULUM = {
           "narration": "تسعة، اضغط موافق لتعمل الطابعة.",
           "hint": "اضغط موافق"
         }
-      ]
+      ],
+      "icon": "printer"
     },
     {
       "id": "05-price-check",
@@ -337,7 +347,8 @@ window.DERAAH_CURRICULUM = {
           "narration": "خمسة، اضغط أيقونة الرئيسية للرجوع.",
           "hint": "اضغط أيقونة الرئيسية"
         }
-      ]
+      ],
+      "icon": "tag"
     },
     {
       "id": "06-inventory-lookup",
@@ -386,7 +397,8 @@ window.DERAAH_CURRICULUM = {
           "narration": "أربعة، اضغط تحديد لعرض رصيد المخزون.",
           "hint": "اضغط تحديد"
         }
-      ]
+      ],
+      "icon": "box"
     },
     {
       "id": "07-invoices-journal",
@@ -434,7 +446,8 @@ window.DERAAH_CURRICULUM = {
           "narration": "أربعة، اضغط طباعة إيصال لإعادة الطباعة.",
           "hint": "اضغط طباعة إيصال"
         }
-      ]
+      ],
+      "icon": "receipt"
     },
     {
       "id": "08-reports-overview",
@@ -490,7 +503,8 @@ window.DERAAH_CURRICULUM = {
           "narration": "خمسة، أغلق التقرير.",
           "hint": "اضغط إغلاق"
         }
-      ]
+      ],
+      "icon": "bar-chart"
     },
     {
       "id": "09-invoice-add-product-salesman",
@@ -589,7 +603,8 @@ window.DERAAH_CURRICULUM = {
           "narration": "عشرة، اكتب الكمية الجديدة واضغط إدخال.",
           "hint": "اكتب أي كمية ثم ↵"
         }
-      ]
+      ],
+      "icon": "shopping-bag"
     },
     {
       "id": "10-customer-search-create",
@@ -690,7 +705,8 @@ window.DERAAH_CURRICULUM = {
           "narration": "تسعة، اضغط حفظ وإضافة.",
           "hint": "اضغط حفظ وإضافة"
         }
-      ]
+      ],
+      "icon": "user-plus"
     },
     {
       "id": "11-void-item-coupon-offers",
@@ -778,7 +794,8 @@ window.DERAAH_CURRICULUM = {
           "narration": "سبعة، اضغط إظهار العروض.",
           "hint": "اضغط إظهار العروض"
         }
-      ]
+      ],
+      "icon": "percent"
     },
     {
       "id": "12-cash-split-void-payment",
@@ -868,7 +885,8 @@ window.DERAAH_CURRICULUM = {
           "narration": "سبعة، اختر Mokafaati لطباعة الفاتورة.",
           "hint": "اضغط Mokafaati"
         }
-      ]
+      ],
+      "icon": "banknote"
     },
     {
       "id": "13-loyalty-qitaf-payment",
@@ -950,7 +968,8 @@ window.DERAAH_CURRICULUM = {
           "narration": "ستة، اضغط Pay with Qitaf للتأكيد.",
           "hint": "اضغط Pay with Qitaf"
         }
-      ]
+      ],
+      "icon": "award"
     },
     {
       "id": "14-tamara-suspend-recall-void",
@@ -1070,7 +1089,8 @@ window.DERAAH_CURRICULUM = {
           "narration": "حداشر، اضغط نعم لتأكيد الإلغاء.",
           "hint": "اضغط نعم"
         }
-      ]
+      ],
+      "icon": "credit-card"
     },
     {
       "id": "15-return-movement",
@@ -1149,6 +1169,598 @@ window.DERAAH_CURRICULUM = {
           "label": "اضغط تأكيد الاسترداد",
           "narration": "تمانية، اضغط تأكيد الاسترداد لطباعة الإيصال.",
           "hint": "اضغط تأكيد الاسترداد"
+        }
+      ],
+      "icon": "rotate-ccw"
+    },
+    {
+      "id": "16-fo-login-favorites",
+      "number": 16,
+      "trackId": "advanced",
+      "icon": "star",
+      "sourceVideo": "Part 2 - 01. Introduction – Deposits Screen.mp4",
+      "title": "الدخول لشاشة الإدارة والمفضلة",
+      "subtitle": "",
+      "durationEst": "",
+      "policyNote": "إيميل المعارض أقل من 1000 يحتوي على شرطة (dtsps1-500@deraah.com.sa) ومن 1000 فأكثر بدون شرطة، وكلمة المرور الموحدة Der@2040.",
+      "initialScreen": "home",
+      "initialState": {
+        "shiftOpen": true
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "action": "click",
+          "target": "tile-admin-links",
+          "label": "اضغط روابط مهام من الإدارة",
+          "narration": "واحد اضغط روابط مهام من الإدارة.",
+          "hint": "اضغط روابط مهام من الإدارة"
+        },
+        {
+          "id": "s2",
+          "action": "type",
+          "target": "fo-login-email",
+          "value": "dtsps1-500@deraah.com.sa",
+          "label": "اكتب إيميل المعرض",
+          "narration": "اتنين اكتب إيميل المعرض واضغط Next.",
+          "hint": "اكتب إيميل المعرض"
+        },
+        {
+          "id": "s3",
+          "action": "click",
+          "target": "fo-login-next",
+          "label": "اضغط Next",
+          "narration": "تلاتة اضغط Next.",
+          "hint": "اضغط Next"
+        },
+        {
+          "id": "s4",
+          "action": "type",
+          "target": "fo-login-pass",
+          "value": "Der@2040",
+          "label": "اكتب كلمة المرور",
+          "narration": "أربعة اكتب كلمة المرور الموحدة.",
+          "hint": "اكتب كلمة المرور"
+        },
+        {
+          "id": "s5",
+          "action": "click",
+          "target": "fo-login-submit",
+          "label": "اضغط Sign in",
+          "narration": "خمسة اضغط Sign in.",
+          "hint": "اضغط Sign in"
+        },
+        {
+          "id": "s6",
+          "action": "click",
+          "target": "fo-star-deposits",
+          "label": "أضف الإيداعات للمفضلة",
+          "narration": "ستة اضغط النجمة بجانب شاشة الإيداع البنكي لإضافتها للمفضلة.",
+          "hint": "اضغط نجمة شاشة الإيداع البنكي"
+        },
+        {
+          "id": "s7",
+          "action": "click",
+          "target": "fo-star-onhand",
+          "label": "أضف الأرصدة للمفضلة",
+          "narration": "سبعة أضف شاشة الأرصدة Deraah Onhand List للمفضلة.",
+          "hint": "اضغط نجمة Deraah Onhand List"
+        },
+        {
+          "id": "s8",
+          "action": "click",
+          "target": "fo-star-testers",
+          "label": "أضف التساتر للمفضلة",
+          "narration": "تمانية أضف شاشة التساتر للمفضلة لتصل لكل شاشاتك بضغطة واحدة.",
+          "hint": "اضغط نجمة شاشة التساتر"
+        }
+      ]
+    },
+    {
+      "id": "17-fo-balances-excel",
+      "number": 17,
+      "trackId": "advanced",
+      "icon": "table",
+      "sourceVideo": "Part 2 - 02- Balances Screen.mp4",
+      "title": "شاشة الأرصدة وتصدير إكسل",
+      "subtitle": "",
+      "durationEst": "",
+      "policyNote": "عمود (الفعلي النهائي) هو رصيدك الحقيقي بعد خصم المبيعات غير المرحلة. فرز U Price يكشف الأصناف التي تغيّر سعرها.",
+      "initialScreen": "fo_home",
+      "initialState": {},
+      "steps": [
+        {
+          "id": "s1",
+          "action": "click",
+          "target": "fo-fav-onhand",
+          "label": "افتح Deraah Onhand List",
+          "narration": "واحد من المفضلة افتح شاشة الأرصدة Deraah Onhand List.",
+          "hint": "اضغط Deraah Onhand List"
+        },
+        {
+          "id": "s2",
+          "action": "click",
+          "target": "onhand-col-name",
+          "label": "اضغط عمود الاسم للفلترة",
+          "narration": "اتنين لفحص التساتر اضغط على عنوان عمود الاسم.",
+          "hint": "اضغط عنوان عمود الاسم"
+        },
+        {
+          "id": "s3",
+          "action": "type",
+          "target": "onhand-filter-input",
+          "value": "تيستر",
+          "label": "اكتب كلمة تيستر",
+          "narration": "تلاتة اكتب كلمة تيستر في خانة البحث.",
+          "hint": "اكتب تيستر"
+        },
+        {
+          "id": "s4",
+          "action": "click",
+          "target": "onhand-filter-apply",
+          "label": "اضغط تطبيق",
+          "narration": "أربعة اضغط تطبيق لتظهر أرصدة التساتر فقط.",
+          "hint": "اضغط تطبيق"
+        },
+        {
+          "id": "s5",
+          "action": "click",
+          "target": "onhand-col-uprice",
+          "label": "افرز عمود U Price",
+          "narration": "خمسة لمعرفة الأصناف المتغير سعرها اضغط عمود U Price للفرز.",
+          "hint": "اضغط عمود U Price"
+        },
+        {
+          "id": "s6",
+          "action": "click",
+          "target": "onhand-excel-btn",
+          "label": "اضغط أيقونة تصدير إكسل",
+          "narration": "ستة لتنزيل الأرصدة إكسل اضغط أيقونة Office بالأعلى.",
+          "hint": "اضغط أيقونة إكسل"
+        },
+        {
+          "id": "s7",
+          "action": "click",
+          "target": "onhand-excel-download",
+          "label": "اضغط تنزيل",
+          "narration": "سبعة اضغط تنزيل لحفظ ملف الأرصدة على جهازك.",
+          "hint": "اضغط تنزيل"
+        }
+      ]
+    },
+    {
+      "id": "18-transfers-create-ship",
+      "number": 18,
+      "trackId": "advanced",
+      "icon": "truck",
+      "sourceVideo": "Part 2 - 03. Transfers Screen – Part One.mp4",
+      "title": "إنشاء وشحن طلب تحويل",
+      "subtitle": "",
+      "durationEst": "",
+      "policyNote": "يمر التحويل بثلاث حالات: مسودة (Draft) بعد الحفظ، ثم تم الإنشاء (Created) بعد التنفيذ، ثم تم الشحن (Shipped) بعد شحن الكل.",
+      "initialScreen": "home",
+      "initialState": {
+        "shiftOpen": true
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "action": "click",
+          "target": "tile-transfers",
+          "label": "افتح التحويلات الصادرة والواردة",
+          "narration": "واحد اضغط التحويلات الصادرة والواردة.",
+          "hint": "اضغط التحويلات الصادرة والواردة"
+        },
+        {
+          "id": "s2",
+          "action": "click",
+          "target": "tr-new-btn",
+          "label": "اضغط جديد ثم تحويل للخارج",
+          "narration": "اتنين اضغط جديد لإنشاء تحويل للخارج.",
+          "hint": "اضغط جديد أسفل الشاشة"
+        },
+        {
+          "id": "s3",
+          "action": "click",
+          "target": "tr-pick-store",
+          "label": "اختر المعرض المحول إليه",
+          "narration": "تلاتة اختر المعرض المحول إليه من اختيار موقع.",
+          "hint": "اضغط اختيار موقع"
+        },
+        {
+          "id": "s4",
+          "action": "click",
+          "target": "tr-mode-standard",
+          "label": "اختر وضع التسليم Standard",
+          "narration": "أربعة اختر وضع التسليم Standard.",
+          "hint": "اضغط Standard"
+        },
+        {
+          "id": "s5",
+          "action": "click",
+          "target": "tr-create-confirm",
+          "label": "اضغط إنشاء",
+          "narration": "خمسة اضغط إنشاء لفتح سطور طلب التحويل.",
+          "hint": "اضغط إنشاء"
+        },
+        {
+          "id": "s6",
+          "action": "click",
+          "target": "tr-add-item-btn",
+          "label": "أضف الصنف والكمية",
+          "narration": "ستة أضف الصنف المطلوب تحويله مع الكمية.",
+          "hint": "اضغط إضافة منتج للتحويل"
+        },
+        {
+          "id": "s7",
+          "action": "click",
+          "target": "tr-save-btn",
+          "label": "اضغط حفظ ثم تنفيذ",
+          "narration": "سبعة اضغط حفظ ثم تنفيذ ليتحول الطلب من مسودة إلى تم الإنشاء.",
+          "hint": "اضغط حفظ وتنفيذ"
+        },
+        {
+          "id": "s8",
+          "action": "click",
+          "target": "tr-ship-all-btn",
+          "label": "اضغط شحن الكل",
+          "narration": "تمانية اضغط شحن الكل ثم تنفيذ ليصبح التحويل مشحوناً بالكامل.",
+          "hint": "اضغط شحن الكل وتنفيذ"
+        }
+      ]
+    },
+    {
+      "id": "19-transfers-print-receipt",
+      "number": 19,
+      "trackId": "advanced",
+      "icon": "file-check",
+      "sourceVideo": "Part 2 - 04. Transfers Screen – Part Two.mp4",
+      "title": "طباعة إيصال طلب التحويل",
+      "subtitle": "",
+      "durationEst": "",
+      "policyNote": "لطباعة إيصال تحويل صادر اختر (التحويل من المعرض)، ولتحويل وارد اختر (التحويل إلى المعرض).",
+      "initialScreen": "fo_home",
+      "initialState": {},
+      "steps": [
+        {
+          "id": "s1",
+          "action": "click",
+          "target": "fo-fav-deposits",
+          "label": "افتح شاشة الإيداع البنكي",
+          "narration": "واحد من المفضلة افتح شاشة الإيداع البنكي الجديدة.",
+          "hint": "اضغط شاشة الإيداع البنكي الجديدة"
+        },
+        {
+          "id": "s2",
+          "action": "select_row",
+          "target": "fo-dep-row-current",
+          "label": "حدد يومية الشهر الحالي",
+          "narration": "اتنين حدد يومية الشهر الحالي.",
+          "hint": "اضغط صف يومية الشهر الحالي"
+        },
+        {
+          "id": "s3",
+          "action": "click",
+          "target": "fo-btn-transfer-from",
+          "label": "اضغط التحويل من المعرض",
+          "narration": "تلاتة من الشريط العلوي اضغط التحويل من المعرض.",
+          "hint": "اضغط التحويل من المعرض"
+        },
+        {
+          "id": "s4",
+          "action": "select_row",
+          "target": "fo-tr-row-1271487",
+          "label": "حدد رقم طلب التحويل",
+          "narration": "أربعة حدد رقم طلب التحويل المطلوب طباعته.",
+          "hint": "اضغط صف طلب التحويل"
+        },
+        {
+          "id": "s5",
+          "action": "click",
+          "target": "fo-btn-print-transfer",
+          "label": "اضغط طباعة طلب التحويل",
+          "narration": "خمسة اضغط طباعة طلب التحويل ليطبع الإيصال فوراً.",
+          "hint": "اضغط طباعة طلب التحويل"
+        }
+      ]
+    },
+    {
+      "id": "20-fo-sales-tamara-reports",
+      "number": 20,
+      "trackId": "advanced",
+      "icon": "trending-up",
+      "sourceVideo": "Part 2 - 05. Sales Reports.mp4",
+      "title": "تقارير المبيعات وحركات تمارا",
+      "subtitle": "",
+      "durationEst": "",
+      "policyNote": "في حركات تمارا إذا ظهرت حالة الإدخال وحالة التحقق (بلا) يجب إرسال رقم الحركة والإيصال للدعم الفني.",
+      "initialScreen": "fo_deposits",
+      "initialState": {},
+      "steps": [
+        {
+          "id": "s1",
+          "action": "select_row",
+          "target": "fo-dep-row-current",
+          "label": "حدد يومية الشهر الحالي",
+          "narration": "واحد حدد يومية الشهر الحالي.",
+          "hint": "اضغط صف الشهر الحالي"
+        },
+        {
+          "id": "s2",
+          "action": "click",
+          "target": "fo-btn-sales-daily",
+          "label": "افتح مبيعات البائعين بالأيام",
+          "narration": "اتنين اضغط مبيعات البائعين بالأيام لمتابعة مبيعات كل يوم.",
+          "hint": "اضغط مبيعات البائعين بالأيام"
+        },
+        {
+          "id": "s3",
+          "action": "click",
+          "target": "fo-submodal-close",
+          "label": "ارجع لليومية",
+          "narration": "تلاتة أغلق التقرير للرجوع.",
+          "hint": "اضغط رجوع"
+        },
+        {
+          "id": "s4",
+          "action": "click",
+          "target": "fo-btn-sales-store",
+          "label": "افتح مبيعات البائعين بالمعرض",
+          "narration": "أربعة اضغط مبيعات البائعين بالمعرض لمعرفة إجمالي الشهر لكل بائع.",
+          "hint": "اضغط مبيعات البائعين بالمعرض"
+        },
+        {
+          "id": "s5",
+          "action": "click",
+          "target": "fo-submodal-close",
+          "label": "ارجع لليومية",
+          "narration": "خمسة أغلق التقرير.",
+          "hint": "اضغط رجوع"
+        },
+        {
+          "id": "s6",
+          "action": "click",
+          "target": "fo-btn-tamara-tx",
+          "label": "افتح حركات تمارا",
+          "narration": "ستة اضغط حركات تمارا لمراجعة حالة الإدخال والتحقق من الصحة.",
+          "hint": "اضغط حركات تمارا"
+        }
+      ]
+    },
+    {
+      "id": "21-fo-bank-deposit",
+      "number": 21,
+      "trackId": "advanced",
+      "icon": "landmark",
+      "sourceVideo": "Part 2 - 06. Deposits Screen – Part One.mp4",
+      "title": "إضافة إيداع بنكي جديد",
+      "subtitle": "",
+      "durationEst": "",
+      "policyNote": "في بداية كل شهر ننسخ رقم الشبكة الأساسية ونفتح يومية جديدة. وتأكد أن مبلغ الإيداع لا يتجاوز باقي المبالغ غير المودعة.",
+      "initialScreen": "fo_deposits",
+      "initialState": {},
+      "steps": [
+        {
+          "id": "s1",
+          "action": "select_row",
+          "target": "fo-dep-row-current",
+          "label": "حدد يومية الشهر الحالي",
+          "narration": "واحد حدد يومية الشهر الحالي.",
+          "hint": "اضغط صف يومية الشهر الحالي"
+        },
+        {
+          "id": "s2",
+          "action": "click",
+          "target": "fo-dep-edit-btn",
+          "label": "اضغط تحرير",
+          "narration": "اتنين اضغط تحرير لفتح تفاصيل اليومية.",
+          "hint": "اضغط تحرير"
+        },
+        {
+          "id": "s3",
+          "action": "click",
+          "target": "fo-line-new-btn",
+          "label": "اضغط جديد لإضافة سطر",
+          "narration": "تلاتة تحت سطور دفتر اليومية اضغط جديد.",
+          "hint": "اضغط + جديد"
+        },
+        {
+          "id": "s4",
+          "action": "type",
+          "target": "fo-line-empid",
+          "value": "43213",
+          "label": "اكتب رقم المودع",
+          "narration": "أربعة اكتب الرقم الوظيفي للمودع.",
+          "hint": "اكتب رقم المودع"
+        },
+        {
+          "id": "s5",
+          "action": "click",
+          "target": "fo-line-type-bank",
+          "label": "اختر الحساب البنك",
+          "narration": "خمسة اختر نوع الحركة الحساب البنك ثم حساب مصرف الراجحي.",
+          "hint": "اضغط الحساب البنك (الراجحي)"
+        },
+        {
+          "id": "s6",
+          "action": "type",
+          "target": "fo-line-amount",
+          "value": "200",
+          "label": "اكتب مبلغ الإيداع النقدي",
+          "narration": "ستة اكتب مبلغ الإيداع النقدي.",
+          "hint": "اكتب مبلغ الإيداع"
+        },
+        {
+          "id": "s7",
+          "action": "click",
+          "target": "fo-line-approve-btn",
+          "label": "اضغط اعتماد سطر",
+          "narration": "سبعة اضغط اعتماد سطر لتتغير الحالة إلى تم إرساله.",
+          "hint": "اضغط اعتماد سطر"
+        }
+      ]
+    },
+    {
+      "id": "22-fo-deposit-extra-settlement",
+      "number": 22,
+      "trackId": "advanced",
+      "icon": "scale",
+      "sourceVideo": "Part 2 - 07. Deposits Screen – Part Two.mp4",
+      "title": "الإيداع الإضافي وشبكات تحت التسوية",
+      "subtitle": "",
+      "durationEst": "",
+      "policyNote": "زيادة الدرج (فاتورة نقدية سُجلت شبكة) تُكتب في (مبلغ مودع إضافي). وعجز الدرج (فاتورة شبكة سُجلت نقدي) يُسجّل في (شبكات تحت التسوية) بتاريخ يوم الخطأ.",
+      "initialScreen": "fo_deposit_edit",
+      "initialState": {
+        "remainingUndeposited": 134
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "action": "click",
+          "target": "fo-line-new-btn",
+          "label": "اضغط جديد لحالة الزيادة",
+          "narration": "واحد في حالة وجود مبلغ زيادة بالدرج اضغط جديد.",
+          "hint": "اضغط + جديد"
+        },
+        {
+          "id": "s2",
+          "action": "type",
+          "target": "fo-line-amount",
+          "value": "134",
+          "label": "اكتب مبلغ الإيداع المطلوب",
+          "narration": "اتنين اكتب المطلوب في خانة مبلغ الإيداع النقدي.",
+          "hint": "اكتب المبلغ النقدي"
+        },
+        {
+          "id": "s3",
+          "action": "type",
+          "target": "fo-line-extra",
+          "value": "200",
+          "label": "اكتب المبلغ في مودع إضافي",
+          "narration": "تلاتة اكتب مبلغ الزيادة في خانة مبلغ مودع إضافي.",
+          "hint": "اكتب المبلغ الإضافي"
+        },
+        {
+          "id": "s4",
+          "action": "click",
+          "target": "fo-line-approve-btn",
+          "label": "اضغط اعتماد سطر",
+          "narration": "أربعة اضغط اعتماد سطر.",
+          "hint": "اضغط اعتماد سطر"
+        },
+        {
+          "id": "s5",
+          "action": "click",
+          "target": "fo-line-new-btn",
+          "label": "اضغط جديد لحالة شبكات تحت التسوية",
+          "narration": "خمسة أما لو فاتورة شبكة اتسجلت نقدي بالخطأ نضغط جديد.",
+          "hint": "اضغط + جديد"
+        },
+        {
+          "id": "s6",
+          "action": "click",
+          "target": "fo-line-type-settlement",
+          "label": "غيّر النوع إلى شبكات تحت التسوية",
+          "narration": "ستة غيّر نوع حركة الإيداع إلى شبكات تحت التسوية.",
+          "hint": "اختر شبكات تحت التسوية"
+        },
+        {
+          "id": "s7",
+          "action": "type",
+          "target": "fo-line-amount",
+          "value": "100",
+          "label": "اكتب مبلغ الخطأ",
+          "narration": "سبعة اكتب مبلغ الخطأ في خانة الإيداع النقدي.",
+          "hint": "اكتب المبلغ"
+        },
+        {
+          "id": "s8",
+          "action": "click",
+          "target": "fo-line-approve-btn",
+          "label": "اضغط اعتماد سطر",
+          "narration": "تمانية اضغط اعتماد سطر فيصبح باقي المبالغ غير المودعة صفراً.",
+          "hint": "اضغط اعتماد سطر"
+        }
+      ]
+    },
+    {
+      "id": "23-fo-testers-screen",
+      "number": 23,
+      "trackId": "advanced",
+      "icon": "flask",
+      "sourceVideo": "Part 2 - 08 & 09. Testers Screen.mp4",
+      "title": "شاشة طلب التساتر واعتمادها",
+      "subtitle": "",
+      "durationEst": "",
+      "policyNote": "تُفتح يومية التساتر من يوم 10 حتى 15 شهرياً. لا تطلب تيستر لرصيد 0 أو 1، ولا تفتح أي تيستر قبل التأكد يوم 25 أن Posted Qty = 1 والحالة (تمت المعالجة).",
+      "initialScreen": "fo_testers",
+      "initialState": {},
+      "steps": [
+        {
+          "id": "s1",
+          "action": "select_row",
+          "target": "fo-tester-row-current",
+          "label": "حدد يومية التساتر للشهر الحالي",
+          "narration": "واحد في شاشة التساتر حدد يومية الشهر الحالي.",
+          "hint": "اضغط صف يومية الشهر الحالي"
+        },
+        {
+          "id": "s2",
+          "action": "click",
+          "target": "fo-tester-edit-btn",
+          "label": "اضغط تحرير",
+          "narration": "اتنين اضغط تحرير.",
+          "hint": "اضغط تحرير"
+        },
+        {
+          "id": "s3",
+          "action": "click",
+          "target": "fo-tester-new-line",
+          "label": "اضغط جديد لإضافة تيستر",
+          "narration": "تلاتة تحت سطور اليومية اضغط جديد.",
+          "hint": "اضغط + جديد"
+        },
+        {
+          "id": "s4",
+          "action": "click",
+          "target": "fo-tester-pick-barcode",
+          "label": "اختر الصنف من الكود الشريطي",
+          "narration": "أربعة اختر الصنف من الكود الشريطي وتأكد أن رصيد المعرض كافٍ.",
+          "hint": "اضغط الكود الشريطي لاختيار الصنف"
+        },
+        {
+          "id": "s5",
+          "action": "type",
+          "target": "fo-tester-req-qty",
+          "value": "1",
+          "label": "اكتب الكمية المطلوبة 1",
+          "narration": "خمسة اكتب الكمية المطلوبة واحد واضغط حفظ.",
+          "hint": "اكتب 1 في الكمية المطلوبة"
+        },
+        {
+          "id": "s6",
+          "action": "click",
+          "target": "fo-tester-select-all",
+          "label": "حدد جميع الطلبات",
+          "narration": "ستة بعد إضافة كل التساتر حدد الكل من علامة الصح.",
+          "hint": "اضغط مربع تحديد الكل"
+        },
+        {
+          "id": "s7",
+          "action": "click",
+          "target": "fo-tester-approve-btn",
+          "label": "اضغط اعتماد سطر",
+          "narration": "سبعة اضغط اعتماد سطر لتصبح كل الحالات تم إرساله.",
+          "hint": "اضغط اعتماد سطر"
+        },
+        {
+          "id": "s8",
+          "action": "click",
+          "target": "fo-tester-check-workflow",
+          "label": "افحص حالة Workflow status",
+          "narration": "تمانية للتأكد من عدم وجود سطور غير مرسلة افحص فلتر حالة الطلب بـ ليس تم إرساله.",
+          "hint": "اضغط فحص Workflow status"
         }
       ]
     }
