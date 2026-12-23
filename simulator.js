@@ -1,0 +1,1134 @@
+(() => {
+  const CURRICULUM = window.DERAAH_CURRICULUM;
+  const STORE = CURRICULUM.storeInfo;
+
+  const PRODUCTS = [
+    { sku: '10111010111200-1006', name: 'لينك أسود رجالي 200 مل', origPrice: 298.0, price: 149.0, stock: 0 },
+    { sku: '10111010111300-1006', name: 'لينك أسود رجالي 150 مل', origPrice: 248.0, price: 124.0, stock: 18 },
+    { sku: '10111010111100-1006', name: 'لينك أسود 100 مل', origPrice: 268.0, price: 164.0, stock: 9 },
+    { sku: '10111010112200-1006', name: 'معمول معلم', origPrice: 138.0, price: 55.0, stock: 24 },
+    { sku: '10411120211200-1006', name: 'عود عنبر Q&A PRO NO.06', origPrice: 86.0, price: 44.0, stock: 12 },
+    { sku: '10411120210200-1006', name: 'أحمر خدود Q&A PRO NO.08', origPrice: 60.0, price: 30.0, stock: 15 },
+    { sku: '10111170210200-1006', name: 'طقم لمار 5 قطع', origPrice: 560.0, price: 250.0, stock: 6 }
+  ];
+
+  const JOURNAL_INVOICES = [
+    {
+      receipt: 'DOS0101-1-0001027',
+      date: '08/02/2025 03:18 PM',
+      register: 'DOSPS1-102',
+      type: 'المبيعات',
+      total: 447.0,
+      customer: { id: 'CU0105388225', name: 'أحمد', phone: '0559895536' },
+      items: [{ sku: '10111010111200-1006', name: 'لينك أسود رجالي 200 مل', qty: 3, origPrice: 298, price: 149 }],
+      payments: [
+        { method: 'نقدي', currency: 'SAR', amount: 200.0 },
+        { method: 'شبكة', currency: 'SAR', amount: 247.0 }
+      ]
+    },
+    {
+      receipt: 'DOS0101-1-0001028',
+      date: '08/02/2025 04:05 PM',
+      register: 'DOSPS1-102',
+      type: 'المبيعات',
+      total: 273.0,
+      customer: { id: 'CU0105388225', name: 'أحمد', phone: '0559895536' },
+      items: [
+        { sku: '10111010111300-1006', name: 'لينك أسود رجالي 150 مل', qty: 1, origPrice: 248, price: 124 },
+        { sku: '10111010111200-1006', name: 'لينك أسود رجالي 200 مل', qty: 1, origPrice: 298, price: 149 }
+      ],
+      payments: [{ method: 'شبكة', currency: 'SAR', amount: 273.0 }]
+    },
+    {
+      receipt: 'DOS0101-1-0001026',
+      date: '08/01/2025 09:41 PM',
+      register: 'DOSPS1-102',
+      type: 'باطل',
+      total: 0.0,
+      customer: null,
+      items: [],
+      payments: []
+    }
+  ];
+
+  const REPORTS_LIST = [
+    { id: 'report-sales-by-staff', title: 'المبيعات حسب الموظفين', cols: ['الموظف', 'الفواتير', 'الصافي (SAR)'], rows: [['EID HASAAN SALIM (11049)', '19', '6,420.00']] },
+    { id: 'report-hourly', title: 'تخزين المبيعات حسب الساعة', cols: ['الساعة', 'عدد الفواتير', 'المبيعات'], rows: [['04:00 PM - 05:00 PM', '8', '2,410.00'], ['09:00 PM - 10:00 PM', '11', '3,890.00']] },
+    { id: 'report-register', title: 'تخزين المبيعات حسب السجل', cols: ['السجل', 'الفواتير', 'الإجمالي'], rows: [['DOSPS1-102', '24', '8,240.00']] },
+    { id: 'report-top-10', title: 'أهم 10 منتجات', cols: ['الصنف', 'الكمية المباعة', 'الإجمالي (SAR)'], rows: [['لينك أسود رجالي 150 مل', '18', '2,232.00'], ['لينك أسود رجالي 200 مل', '14', '2,086.00'], ['طقم لمار 5 قطع', '6', '1,500.00']] },
+    { id: 'report-returns', title: 'تخزين حركات الإرجاع', cols: ['رقم الإيصال', 'الصنف', 'المبلغ المسترد'], rows: [['DOS0101-1-0001021', 'لينك أسود رجالي 200 مل', '-149.00']] },
+    { id: 'report-discount', title: 'تخزين المبيعات حسب الخصم', cols: ['العرض', 'الأصناف', 'إجمالي المبيعات'], rows: [['تخفيضات 30% إلى 75%', '38', '5,940.00']] },
+    { id: 'report-payment-type', title: 'مبيعات المتجر حسب نوع الدفع', cols: ['طريقة الدفع', 'العمليات', 'الإجمالي'], rows: [['نقدي', '10', '2,150.00'], ['شبكة', '12', '4,820.00'], ['تمارا / تابي', '2', '1,270.00']] },
+    { id: 'report-price-override', title: 'تجاوزات سعر المتجر', cols: ['الصنف', 'التجاوز'], rows: [['لا توجد تجاوزات', '0']] },
+    { id: 'report-void-lines', title: 'تفاصيل بنود المتجر الملغية', cols: ['الإيصال', 'الصنف الملغي'], rows: [['DOS0101-1-0001025', 'لينك أسود 100 مل']] },
+    { id: 'report-return-staff', title: 'المبيعات المسترجعة حسب فريق العمل', cols: ['المندوب', 'المرتجعات'], rows: [['محمد إبراهيم عبدالفتاح 3535', '-149.00']] },
+    { id: 'report-daily-summary', title: 'ملخص اليوم', cols: ['البند', 'القيمة'], rows: [['إجمالي الفواتير', '24'], ['صافي المبيعات', '8,240.00 SAR']] },
+    { id: 'report-sync-dl', title: 'حالة تنزيل مزامنة البيانات', cols: ['الحالة'], rows: [['متصل ✓']] },
+    { id: 'report-sync-ul', title: 'حالة تحميل مزامنة البيانات', cols: ['الحالة'], rows: [['متصل ✓']] },
+    { id: 'report-return-draft', title: 'دفاتر اليومية للارتجاع (مسودة)', cols: ['المسودة'], rows: [['لا توجد مسودات']] },
+    { id: 'report-sales-by-salesperson', title: 'المبيعات حسب مندوب المبيعات', cols: ['مندوب المبيعات', 'الفواتير', 'صافي المبيعات (SAR)'], rows: [['محمد إبراهيم عبدالفتاح (3535)', '11', '4,180.00'], ['أحمد رضا أحمد (3636)', '9', '3,020.00']] }
+  ];
+
+  const STORAGE_KEY = 'deraah_lms_completed_v2';
+  let completedMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); // lessonId -> { accuracy }
+  let activeTrack = 'all';
+  let currentLesson = CURRICULUM.lessons[0];
+  let mode = 'idle'; // 'demo' | 'practice' | 'idle'
+  let stepIndex = 0;
+  let demoPaused = false;
+  let demoToken = 0;
+  let muted = false;
+  let mistakes = 0;
+  let currentAudio = null;
+  let currentAudioResolve = null;
+  let pos = {};
+
+  // DOM Elements
+  const $dashboard = document.getElementById('lmsDashboard');
+  const $player = document.getElementById('lessonPlayer');
+  const $trackFilters = document.getElementById('trackFilters');
+  const $cardsGrid = document.getElementById('cardsGrid');
+  const $playerTitle = document.getElementById('playerTitle');
+  const $playerStepsBar = document.getElementById('playerStepsBar');
+  const $scWindow = document.getElementById('scWindow');
+  const $scRoot = document.getElementById('scRoot');
+  const $simCursor = document.getElementById('simCursor');
+  const $simRipple = document.getElementById('simRipple');
+  const $pauseHud = document.getElementById('pauseHud');
+  const $simOverlay = document.getElementById('simOverlay');
+  const $practiceToast = document.getElementById('practiceToast');
+  const $floatingCaption = document.getElementById('floatingCaption');
+  const $captionBadge = document.getElementById('captionBadge');
+  const $captionText = document.getElementById('captionText');
+  const $btnBackToCards = document.getElementById('btnBackToCards');
+  const $btnReplay = document.getElementById('btnReplay');
+  const $btnExam = document.getElementById('btnExam');
+  const $btnMute = document.getElementById('btnMute');
+
+  function resetPosState(lesson) {
+    const init = lesson.initialState || {};
+    pos = {
+      screen: lesson.initialScreen || 'home',
+      navOpen: false,
+      drawer: null,
+      salesSubmenu: null,
+      shiftOpen: init.shiftOpen ?? true,
+      hardwareEnabled: init.hardwareEnabled ?? true,
+      signinOperator: '',
+      signinPassword: '',
+      pwdOld: '',
+      pwdNew: '',
+      pwdConfirm: '',
+      numpadValue: '',
+      startAmount: '0.00',
+      searchQuery: '',
+      searchDropdownOpen: false,
+      searchContext: 'sales',
+      selectedProductSku: null,
+      lookupResultProduct: null,
+      journalSelectedReceipt: 'DOS0101-1-0001027',
+      journalTab: 'lines',
+      reportModal: null,
+      receiptModal: null,
+      salesTab: 'lines',
+      cart: JSON.parse(JSON.stringify(init.cart || [])),
+      selectedCartIdx: 0,
+      expandedCartIdx: null,
+      payments: JSON.parse(JSON.stringify(init.payments || [])),
+      selectedPaymentIdx: null,
+      customer: init.customer ? JSON.parse(JSON.stringify(init.customer)) : null,
+      salesman: 'محمد إبراهيم عبدالفتاح 3535',
+      couponApplied: null,
+      custSearchScope: 'this_store',
+      custSearchedAllStores: false,
+      custType: 'المؤسسة',
+      custFirstName: '',
+      custLastName: '.',
+      custPhone: '0559895536',
+      tamaraCustomerReady: init.tamaraCustomerReady ?? true,
+      qitafAmount: 10,
+      suspendedSelected: false,
+      suspendedList: [
+        {
+          receipt: 'DOS0101-1-0000096',
+          date: '08/02/2025 04:05 PM',
+          operator: '11049',
+          id: '224',
+          customerName: 'أحمد',
+          total: 124.0,
+          cart: [{ sku: '10111010111300-1006', name: 'لينك أسود رجالي 150 مل', qty: 1, origPrice: 248, price: 124, voided: false }],
+          customer: { id: 'CU0105388225', name: 'أحمد', phone: '0559895536' }
+        }
+      ],
+      returnSourceInvoice: JOURNAL_INVOICES[1],
+      returnCheckedIndices: new Set(),
+      refundMethodSelected: null
+    };
+  }
+
+  // ==================== AUDIO ====================
+  function stopAudio() {
+    if (currentAudio) {
+      currentAudio.onended = null;
+      currentAudio.onerror = null;
+      currentAudio.pause();
+      currentAudio.currentTime = 0;
+      currentAudio = null;
+    }
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    if (currentAudioResolve) {
+      const fn = currentAudioResolve;
+      currentAudioResolve = null;
+      fn();
+    }
+  }
+
+  function playChime(ok) {
+    if (muted) return;
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      if (ok) {
+        osc.frequency.setValueAtTime(680, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(1020, ctx.currentTime + 0.1);
+        gain.gain.setValueAtTime(0.07, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.15);
+      } else {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(210, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(140, ctx.currentTime + 0.15);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.19);
+      }
+    } catch (_) {}
+  }
+
+  function speakStep(lessonId, step) {
+    return new Promise((resolve) => {
+      stopAudio();
+      if (muted) {
+        setTimeout(resolve, 680);
+        return;
+      }
+      const audio = new Audio(`audio/${lessonId}_${step.id}.mp3`);
+      currentAudio = audio;
+      let doneFlag = false;
+      const done = () => {
+        if (doneFlag) return;
+        doneFlag = true;
+        if (currentAudio === audio) currentAudio = null;
+        if (currentAudioResolve === done) currentAudioResolve = null;
+        resolve();
+      };
+      currentAudioResolve = done;
+      audio.onended = done;
+      audio.onerror = () => {
+        if ('speechSynthesis' in window) {
+          const u = new SpeechSynthesisUtterance(step.narration);
+          u.lang = 'ar-EG';
+          u.rate = 1.15;
+          u.onend = done;
+          u.onerror = () => setTimeout(done, 900);
+          window.speechSynthesis.speak(u);
+        } else {
+          setTimeout(done, 1000);
+        }
+      };
+      audio.play().catch(() => {
+        if (!demoPaused) audio.onerror();
+      });
+    });
+  }
+
+  // ==================== VIEW 1: LMS CARDS DASHBOARD ====================
+  function renderDashboard() {
+    const doneCount = Object.keys(completedMap).length;
+    const total = CURRICULUM.lessons.length;
+    const pct = Math.round((doneCount / total) * 100);
+
+    document.getElementById('navProgressText').textContent = `${doneCount} / ${total} مكتمل`;
+    document.getElementById('navProgressFill').style.width = `${pct}%`;
+    document.getElementById('statDone').textContent = String(doneCount);
+    document.getElementById('statTotal').textContent = String(total);
+    document.getElementById('statPct').textContent = `${pct}%`;
+
+    const tracks = [{ id: 'all', title: 'جميع الدروس' }, ...CURRICULUM.tracks];
+    $trackFilters.innerHTML = tracks.map(t => `
+      <button class="filter-pill ${activeTrack === t.id ? 'active' : ''}" data-track="${t.id}">${t.title}</button>
+    `).join('');
+    $trackFilters.querySelectorAll('.filter-pill').forEach(btn => {
+      btn.onclick = () => { activeTrack = btn.dataset.track; renderDashboard(); };
+    });
+
+    const filtered = activeTrack === 'all'
+      ? CURRICULUM.lessons
+      : CURRICULUM.lessons.filter(l => l.trackId === activeTrack);
+
+    $cardsGrid.innerHTML = filtered.map(l => {
+      const done = completedMap[l.id];
+      return `
+        <article class="topic-card ${done ? 'completed' : ''}" data-lesson-id="${l.id}">
+          <span class="card-num-badge">${done ? '✓' : l.number}</span>
+          <h3 class="card-title">${l.title}</h3>
+        </article>
+      `;
+    }).join('');
+
+    $cardsGrid.querySelectorAll('.topic-card').forEach(card => {
+      card.onclick = () => {
+        const lesson = CURRICULUM.lessons.find(l => l.id === card.dataset.lessonId);
+        if (lesson) openLesson(lesson);
+      };
+    });
+  }
+
+  function showDashboard() {
+    demoToken++;
+    stopAudio();
+    mode = 'idle';
+    demoPaused = false;
+    $pauseHud.style.display = 'none';
+    $simOverlay.style.display = 'none';
+    $simCursor.classList.remove('visible');
+    $player.classList.remove('active');
+    $dashboard.classList.add('active');
+    renderDashboard();
+  }
+
+  function openLesson(lesson) {
+    currentLesson = lesson;
+    $playerTitle.textContent = `${lesson.number}. ${lesson.title}`;
+    $dashboard.classList.remove('active');
+    $player.classList.add('active');
+    // Immediately launch fast 1-2-3 demo!
+    runDemo();
+  }
+
+  function renderPlayerStepsBar() {
+    $playerStepsBar.innerHTML = currentLesson.steps.map((_, idx) => {
+      let cls = 'step-dot';
+      if (idx < stepIndex) cls += ' done';
+      else if (idx === stepIndex) cls += ' current';
+      return `<span class="${cls}"></span>`;
+    }).join('');
+  }
+
+  // ==================== CLICK ANYWHERE ON SCREEN TO PAUSE/RESUME DEMO ====================
+  function toggleDemoPause() {
+    if (mode !== 'demo') return;
+    if ($simOverlay.style.display !== 'none') return;
+    demoPaused = !demoPaused;
+    $pauseHud.style.display = demoPaused ? 'flex' : 'none';
+    if (demoPaused) {
+      if (currentAudio) currentAudio.pause();
+      if ('speechSynthesis' in window) window.speechSynthesis.pause();
+    } else {
+      if (currentAudio) currentAudio.play().catch(() => {});
+      if ('speechSynthesis' in window) window.speechSynthesis.resume();
+    }
+  }
+
+  $scWindow.addEventListener('click', (e) => {
+    if (mode === 'demo' && $simOverlay.style.display === 'none') {
+      e.stopPropagation();
+      toggleDemoPause();
+    }
+  });
+
+  // ==================== STORE COMMERCE 17-SCREEN RENDERER ====================
+  function calcCartTotals() {
+    const activeItems = pos.cart.filter(i => !i.voided);
+    const grossTotal = activeItems.reduce((sum, i) => sum + i.price * i.qty, 0);
+    const couponDiscount = pos.couponApplied ? Math.min(20, grossTotal * 0.1) : 0;
+    const finalTotal = +(grossTotal - couponDiscount).toFixed(2);
+    const subtotal = +(finalTotal / 1.15).toFixed(2);
+    const vat = +(finalTotal - subtotal).toFixed(2);
+    const origSum = activeItems.reduce((sum, i) => sum + i.origPrice * Math.abs(i.qty), 0);
+    const totalDiscount = +(Math.max(0, origSum - Math.abs(finalTotal))).toFixed(2);
+    const paid = pos.payments.filter(p => !p.voided).reduce((s, p) => s + p.amount, 0);
+    const due = +(finalTotal - paid).toFixed(2);
+    return { linesCount: activeItems.length, qtySum: activeItems.reduce((s, i) => s + i.qty, 0), subtotal, vat, finalTotal, totalDiscount, paid: +paid.toFixed(2), due };
+  }
+
+  function deraahWatermarkHTML() {
+    return `<div class="sc-deraah-watermark"><img src="assets/deraah-logo.png" alt="DERAAH" /></div>`;
+  }
+
+  function circuitSvgHTML() {
+    return `<svg class="sc-circuit-bg" viewBox="0 0 1200 650" preserveAspectRatio="none"><g stroke="#e89cc2" stroke-width="2" fill="none" opacity="0.55"><path d="M520 650 L520 430 L640 310 L820 310" /><path d="M560 650 L560 470 L680 350 L920 350" /><path d="M460 650 L460 390 L380 310 L210 310" /><circle cx="820" cy="310" r="5" fill="#e89cc2"/><circle cx="920" cy="350" r="5" fill="#e89cc2"/></g></svg>`;
+  }
+
+  function renderNumpad(simId, title, placeholderValue) {
+    const val = pos.numpadValue !== '' ? pos.numpadValue : (placeholderValue ?? '');
+    return `
+      <div class="sc-numpad-wrap" data-sim-id="${simId}">
+        <div style="font-size:12px;color:#475569;margin-bottom:4px;text-align:right;">${title}</div>
+        <div class="sc-numpad-display" id="numpadDisplay">${val || '0'}</div>
+        <div class="sc-numpad-grid">
+          <button class="sc-num-key" data-numpad-key="7">7</button>
+          <button class="sc-num-key" data-numpad-key="8">8</button>
+          <button class="sc-num-key" data-numpad-key="9">9</button>
+          <button class="sc-num-key" data-numpad-key="back">⌫</button>
+          <button class="sc-num-key" data-numpad-key="4">4</button>
+          <button class="sc-num-key" data-numpad-key="5">5</button>
+          <button class="sc-num-key" data-numpad-key="6">6</button>
+          <button class="sc-num-key" data-numpad-key="clear">✕</button>
+          <button class="sc-num-key" data-numpad-key="1">1</button>
+          <button class="sc-num-key" data-numpad-key="2">2</button>
+          <button class="sc-num-key" data-numpad-key="3">3</button>
+          <button class="sc-num-key enter" data-numpad-key="enter">↵</button>
+          <button class="sc-num-key" data-numpad-key=".">.</button>
+          <button class="sc-num-key" data-numpad-key="0">0</button>
+          <button class="sc-num-key" data-numpad-key="00">00</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function getPageTitle() {
+    const titles = {
+      home: 'الصفحة الرئيسية', declare_start: 'إعلان مبلغ البدء', tender_count: 'جرد الصندوق',
+      change_password: 'تغيير كلمة المرور', price_check: 'استعلام عن السعر', inventory_lookup: 'البحث في المخزون',
+      product_search_results: 'نتائج البحث: معرض 102 درعه للعود العثيم مول خريص', journal: 'الحركات',
+      reports: 'عرض التقارير', sales: 'الحركة', cash_payment: 'نقدي', customer_search: 'العملاء',
+      customer_create: 'عميل جديد', recall_suspended: 'استرداد الحركات', all_discounts: 'كافة الخصومات', return_items: 'إرجاع الحركة'
+    };
+    return titles[pos.screen] || 'Store Commerce';
+  }
+
+  function renderTopBar() {
+    const showDropdown = pos.searchDropdownOpen && pos.searchQuery.trim().length > 0;
+    return `
+      <div class="sc-topbar">
+        <div class="sc-top-right">
+          <button class="sc-icon-btn" data-sim-id="nav-hamburger">☰</button>
+          <span class="sc-page-title">${getPageTitle()}</span>
+        </div>
+        <div class="sc-search-wrap">
+          <span class="sc-search-icon">🔍</span>
+          <input type="text" class="sc-search-input" data-sim-id="topbar-search-input" placeholder="بحث" value="${pos.searchQuery}" />
+          ${showDropdown ? `
+            <div class="sc-search-dropdown">
+              <div class="sc-search-drop-item" data-sim-id="search-dropdown-products"><span>🏷️</span> <strong>المنتجات:</strong> <span>${pos.searchQuery}</span></div>
+              <div class="sc-search-drop-item" data-sim-id="search-dropdown-customers"><span>👤</span> <strong>العملاء:</strong> <span>${pos.searchQuery}</span></div>
+            </div>
+          ` : ''}
+        </div>
+        <div class="sc-top-left">
+          <div class="sc-user-chip">
+            <div class="sc-avatar">${STORE.operatorInitials}</div>
+            <div class="sc-user-meta">
+              <div>...${STORE.operatorName} &nbsp; PM 4:06</div>
+              <div style="opacity:.78">${STORE.registerId} &nbsp; 08/02/2025</div>
+            </div>
+          </div>
+          <div class="sc-status-icons"><span>?</span><span>⚙</span><span>🌐</span></div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderRightRail() {
+    const activeCount = pos.cart.filter(i => !i.voided).reduce((s, i) => s + Math.abs(i.qty), 0);
+    return `
+      <div class="sc-rail">
+        <button class="sc-rail-btn ${pos.screen === 'home' ? 'active' : ''}" data-sim-id="nav-home">🏠</button>
+        <button class="sc-rail-btn" data-sim-id="rail-customers">👤</button>
+        <button class="sc-rail-btn" data-sim-id="rail-products">📋</button>
+        <button class="sc-rail-btn ${pos.screen === 'sales' ? 'active' : ''}" data-sim-id="rail-sales">🛍️</button>
+        <div class="sc-rail-badge">${activeCount}</div>
+      </div>
+      ${pos.navOpen ? `
+        <div class="sc-nav-drawer">
+          <button class="sc-nav-item ${pos.screen === 'home' ? 'active' : ''}" data-sim-id="nav-home">🏠 الصفحة الرئيسية</button>
+          <button class="sc-nav-item" data-sim-id="nav-products">🏷️ المنتجات</button>
+          <button class="sc-nav-item" data-sim-id="nav-customers">👤 العملاء</button>
+          <button class="sc-nav-item ${pos.screen === 'sales' ? 'active' : ''}" data-sim-id="nav-sales-transaction">🛍️ الحركة</button>
+        </div>
+      ` : ''}
+    `;
+  }
+
+  function renderDrawer() {
+    if (!pos.drawer) return '';
+    let content = '';
+    if (pos.drawer === 'shift_not_open') {
+      content = `<div class="sc-drawer-title">الوردية ليست مفتوحة</div><div class="sc-drawer-sub">ماذا تريد أن تفعل؟</div><div style="display:flex;flex-direction:column;gap:10px;"><button class="sc-btn-blue" data-sim-id="drawer-open-new-shift">فتح وردية جديدة</button><button class="sc-btn-white">استئناف الوردية الحالية</button><button class="sc-btn-white">تنفيذ عملية غير مرتبطة بالدرج</button></div>`;
+    } else if (pos.drawer === 'hardware_station') {
+      content = `<div class="sc-drawer-title">Hardware station</div><div class="sc-drawer-sub">المحطة المحددة</div><div style="padding:12px;background:#f8fafc;border:1px solid #cbd5e1;border-right:3px solid var(--ms-blue);margin-bottom:14px;"><strong>localhost</strong><br/><span style="font-size:11px;color:#64748b">LOCALHOST</span></div><div class="sc-drawer-actions"><button class="sc-btn-blue" data-sim-id="hw-manage-btn">إدارة</button><button class="sc-btn-white" data-sim-id="drawer-close">إغلاق</button></div>`;
+    } else if (pos.drawer === 'hardware_manage') {
+      content = `<div class="sc-drawer-title">إدارة محطات الأجهزة</div><div class="sc-toggle-row"><div><div style="font-weight:700;font-size:13px;">استخدام hardware station</div><div style="font-size:11.5px;color:#64748b">${pos.hardwareEnabled ? 'تشغيل' : 'إيقاف التشغيل'}</div></div><button class="sc-switch ${pos.hardwareEnabled ? 'on' : ''}" data-sim-id="hw-toggle"></button></div><div class="sc-drawer-actions"><button class="sc-btn-blue" data-sim-id="hw-ok-btn">موافق</button></div>`;
+    } else if (pos.drawer === 'select_salesman') {
+      content = `<div class="sc-drawer-title">اختيار مندوب مبيعات</div><div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;"><button class="${pos.salesman.includes('3535') ? 'sc-btn-blue' : 'sc-btn-white'}" data-sim-id="salesman-3535">محمد إبراهيم عبدالفتاح 3535</button><button class="${pos.salesman.includes('3636') ? 'sc-btn-blue' : 'sc-btn-white'}" data-sim-id="salesman-3636">أحمد رضا أحمد 3636</button><button class="${pos.salesman.includes('11049') ? 'sc-btn-blue' : 'sc-btn-white'}" data-sim-id="salesman-11049">EID HASAAN SALIM 11049</button></div><div class="sc-drawer-actions"><button class="sc-btn-blue" data-sim-id="salesman-go-tx">الانتقال إلى الحركة</button></div>`;
+    } else if (pos.drawer === 'change_qty') {
+      content = `<div class="sc-drawer-title">تغيير الكمية</div>${renderNumpad('qty-numpad', 'الكمية', pos.numpadValue)}`;
+    } else if (pos.drawer === 'add_coupon') {
+      content = `<div class="sc-drawer-title">إضافة كوبون</div>${renderNumpad('coupon-numpad', 'رمز الكوبون', pos.numpadValue)}`;
+    } else if (pos.drawer === 'loyalty_program') {
+      content = `<div class="sc-drawer-title" style="direction:ltr;text-align:left">Please choose loyalty program</div><div style="display:flex;flex-direction:column;gap:10px;margin-top:14px;direction:ltr"><button class="sc-btn-blue" data-sim-id="loyalty-none">None</button><button class="sc-btn-blue" data-sim-id="loyalty-mokafaati">Mokafaati</button><button class="sc-btn-blue" data-sim-id="loyalty-qitaf">STC Qitaf</button></div>`;
+    } else if (pos.drawer === 'qitaf_phone') {
+      content = `<div class="sc-drawer-title" style="direction:ltr;text-align:left">Qitaf phone number</div><div class="sc-drawer-actions" style="direction:ltr"><button class="sc-btn-white">Manual phone</button><button class="sc-btn-blue" data-sim-id="qitaf-customer-phone">Customer phone</button></div>`;
+    } else if (pos.drawer === 'qitaf_otp') {
+      content = `<div class="sc-drawer-title" style="direction:ltr;text-align:left">Qitaf OTP</div>${renderNumpad('qitaf-otp-numpad', 'OTP', pos.numpadValue)}`;
+    } else if (pos.drawer === 'qitaf_amount') {
+      content = `<div class="sc-drawer-title" style="direction:ltr;text-align:left">Qitaf Amount</div>${renderNumpad('qitaf-amount-numpad', 'Amount (SAR)', pos.numpadValue)}`;
+    } else if (pos.drawer === 'qitaf_order') {
+      content = `<div class="sc-drawer-title" style="direction:ltr;text-align:left">Qitaf order</div><div class="sc-drawer-actions" style="direction:ltr"><button class="sc-btn-white">Void Qitaf request</button><button class="sc-btn-blue" data-sim-id="qitaf-pay-confirm">Pay with Qitaf</button></div>`;
+    } else if (pos.drawer === 'tamara_phone') {
+      content = `<div class="sc-drawer-title" style="direction:ltr;text-align:left">Tamara phone number</div><div class="sc-drawer-actions" style="direction:ltr"><button class="sc-btn-white">Manual phone</button><button class="sc-btn-blue" data-sim-id="tamara-customer-phone">Customer phone</button></div>`;
+    } else if (pos.drawer === 'tamara_order') {
+      content = `<div class="sc-drawer-title" style="direction:ltr;text-align:left">Tamara order</div><div class="sc-drawer-actions" style="direction:ltr"><button class="sc-btn-white">Void tamara order</button><button class="sc-btn-blue" data-sim-id="tamara-pay-btn">Pay with Tamara</button></div>`;
+    } else if (pos.drawer === 'tamara_pending_error') {
+      content = `<div class="sc-drawer-title" style="color:#dc2626;direction:ltr;text-align:left">Error</div><div class="sc-drawer-sub" style="direction:ltr;text-align:left;font-weight:700">Tamara order is pending you can not proceed</div><div class="sc-drawer-actions"><button class="sc-btn-blue" data-sim-id="tamara-error-ok">OK</button></div>`;
+    } else if (pos.drawer === 'void_tx_confirm') {
+      content = `<div class="sc-drawer-title">تحذير</div><div class="sc-drawer-sub">هل تريد إلغاء الحركة؟</div><div class="sc-drawer-actions"><button class="sc-btn-blue" data-sim-id="void-tx-yes">نعم</button><button class="sc-btn-white" data-sim-id="void-tx-no">لا</button></div>`;
+    } else if (pos.drawer === 'cust_advanced') {
+      content = `<div class="sc-drawer-title">بحث عن عملاء</div><div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;"><button class="${pos.custSearchScope === 'this_store' ? 'sc-btn-blue' : 'sc-btn-white'}" data-sim-id="cust-scope-this-store">بحث عن هذا المتجر فقط</button><button class="${pos.custSearchScope === 'all_stores' ? 'sc-btn-blue' : 'sc-btn-white'}" data-sim-id="cust-scope-all-stores">بحث عن جميع المتاجر</button></div><div class="sc-drawer-actions"><button class="sc-btn-blue" data-sim-id="cust-advanced-apply">تطبيق</button></div>`;
+    } else if (pos.drawer === 'refund_payment') {
+      const absAmt = Math.abs(calcCartTotals().due).toFixed(2);
+      content = `<div class="sc-drawer-title">إرجاع الدفعة</div><div style="display:flex;flex-direction:column;gap:10px;margin:12px 0;"><button class="sc-btn-blue" data-sim-id="refund-cash-option">نقدي (${absAmt})</button><button class="sc-btn-white">شبكة (${absAmt})</button></div>${pos.refundMethodSelected ? `<div class="sc-numpad-display">-${absAmt}</div><button class="sc-btn-blue" style="width:100%" data-sim-id="refund-confirm-enter">↵ تأكيد الاسترداد</button>` : ''}`;
+    }
+    return `<div class="sc-drawer-backdrop"><div class="sc-drawer">${content}</div></div>`;
+  }
+
+  function renderReceiptModal() {
+    if (!pos.receiptModal) return '';
+    const r = pos.receiptModal;
+    return `<div class="sc-modal-overlay"><div class="sc-receipt-paper"><h4>درعه للعود — DERAAH</h4><div style="text-align:center;font-weight:700;padding:4px;background:#f1f5f9;margin:8px 0;">${r.title}</div>${r.lines.map(([k, v]) => `<div class="sc-receipt-line"><span>${k}</span><strong>${v}</strong></div>`).join('')}<button class="sc-btn-blue" style="width:100%;margin-top:12px" data-sim-id="receipt-close">إغلاق الإيصال</button></div></div>`;
+  }
+
+  function renderSalesActionsGrid() {
+    if (pos.salesSubmenu === 'qitaf') {
+      return `<button class="sc-pos-tile span2" data-sim-id="qitaf-redeem-btn">⭐ سداد مكافأة قطاف</button><button class="sc-pos-tile">مرتجع قطاف</button><button class="sc-pos-tile span2" data-sim-id="submenu-back">↩ رجوع</button>`;
+    }
+    if (pos.salesSubmenu === 'tamara') {
+      return `<button class="sc-pos-tile span2 tamara-brand" data-sim-id="tamara-installment-btn">تقسيط تمارا</button><button class="sc-pos-tile">مرتجع تمارا</button><button class="sc-pos-tile span2" data-sim-id="submenu-back">↩ رجوع</button>`;
+    }
+    return `
+      <button class="sc-pos-tile" data-sim-id="sales-tile-set-qty">تعيين الكمية</button>
+      <button class="sc-pos-tile" data-sim-id="sales-tile-void-line">إلغاء الصنف</button>
+      <button class="sc-pos-tile" data-sim-id="sales-tile-coupon">إضافة كوبون</button>
+      <button class="sc-pos-tile" data-sim-id="sales-tile-suspend">تعليق فاتورة</button>
+      <button class="sc-pos-tile" data-sim-id="sales-tile-recall">استدعاء فاتورة</button>
+      <button class="sc-pos-tile" data-sim-id="sales-tile-void-tx">إلغاء فاتورة</button>
+      <button class="sc-pos-tile">إرجاع فاتورة</button>
+      <button class="sc-pos-tile">توصيل التطبيقات</button>
+      <button class="sc-pos-tile">خصم مبلغ</button>
+      <button class="sc-pos-tile span2" data-sim-id="sales-tile-cash"><span>💵</span><span>نقدي</span></button>
+      <button class="sc-pos-tile">راجحي مكافآت</button>
+      <button class="sc-pos-tile span2"><span>💳</span><span>شبكة</span></button>
+      <button class="sc-pos-tile" data-sim-id="sales-tile-qitaf">قطاف</button>
+      <button class="sc-pos-tile span2" data-sim-id="sales-tile-tamara"><span>🛍️</span><span>تمارا</span></button>
+      <button class="sc-pos-tile">شبكة يدوي</button>
+      <button class="sc-pos-tile span2"><span>✨</span><span>تابي</span></button>
+      <button class="sc-pos-tile" data-sim-id="sales-tile-show-offers">إظهار العروض</button>
+      <button class="sc-pos-tile mokafaati">مكافآتي<span style="font-size:8px">MOKAFAATI</span></button>
+      <button class="sc-pos-tile">Resal Gift Card</button>
+      <button class="sc-pos-tile" data-sim-id="sales-tile-void-payment">إلغاء طريقة السداد</button>
+      <button class="sc-pos-tile">آجل دليفريكت</button>
+      <button class="sc-pos-tile">Madfu</button>
+      <button class="sc-pos-tile">EFT</button>
+    `;
+  }
+
+  function renderStoreCommerce() {
+    $scWindow.classList.toggle('demo-clickable', mode === 'demo');
+
+    if (pos.screen === 'signin') {
+      $scRoot.innerHTML = `
+        <div class="sc-signin-screen">
+          ${circuitSvgHTML()}
+          <div class="sc-signin-box" style="z-index:2">
+            <h2>Sign in</h2>
+            <div class="sc-signin-store"><strong>Store / Register:</strong><br/>${STORE.storeCode} / ${STORE.storeName}</div>
+            <div class="sc-field"><label>Operator ID</label><input type="text" class="sc-input" data-sim-id="signin-operator" value="${pos.signinOperator}" placeholder="11049" /></div>
+            <div class="sc-field"><label>Password</label><input type="password" class="sc-input" data-sim-id="signin-password" value="${pos.signinPassword}" placeholder="••••••" /></div>
+            <button class="sc-btn-blue" style="width:100%" data-sim-id="signin-submit">Sign in</button>
+          </div>
+          ${deraahWatermarkHTML()}
+          ${renderDrawer()}
+        </div>
+      `;
+      bindStoreEvents();
+      highlightExpectedIfNeeded();
+      return;
+    }
+
+    let screenHTML = '';
+    if (pos.screen === 'home') {
+      screenHTML = `
+        <div class="sc-home-wrap">
+          <div class="sc-tile-section">
+            <h3>Tasks</h3>
+            <div class="sc-tasks-grid">
+              <button class="sc-tile" data-sim-id="tile-tender-count"><span></span><span class="sc-tile-label">جرد الصندوق</span></button>
+              <button class="sc-tile"><span></span><span class="sc-tile-label">تسجيل العهدة</span></button>
+              <button class="sc-tile" data-sim-id="tile-close-shift"><span></span><span class="sc-tile-label">إغلاق الوردية</span></button>
+              <button class="sc-tile" data-sim-id="tile-reports"><span></span><span class="sc-tile-label">View reports</span></button>
+              <button class="sc-tile" data-sim-id="tile-change-password"><span></span><span class="sc-tile-label">تغيير كلمة المرور</span></button>
+              <button class="sc-tile"><span></span><span class="sc-tile-label">روابط مهام من الإدارة</span></button>
+              <button class="sc-tile" data-sim-id="tile-hardware-station"><span style="font-size:11px">${pos.hardwareEnabled ? '● متصل' : '○ غير مفعل'}</span><span class="sc-tile-label">Select hardware station</span></button>
+              <button class="sc-tile" data-sim-id="tile-x-report"><span></span><span class="sc-tile-label">X Report</span></button>
+              <button class="sc-tile" data-sim-id="tile-z-report"><span></span><span class="sc-tile-label">Z Report</span></button>
+            </div>
+          </div>
+          <div class="sc-tile-section">
+            <h3>Get Started</h3>
+            <div class="sc-getstarted-grid">
+              <button class="sc-tile" data-sim-id="tile-price-check"><span class="sc-tile-icon">🏷️</span><span class="sc-tile-label">التحقق من السعر</span></button>
+              <button class="sc-tile" data-sim-id="tile-inventory-lookup"><span class="sc-tile-icon">📦</span><span class="sc-tile-label">بحث المخزون</span></button>
+              <button class="sc-tile wide"><span class="sc-tile-icon">⇄</span><span class="sc-tile-label">التحويلات الصادرة والواردة</span></button>
+              <button class="sc-tile" data-sim-id="tile-journal"><span class="sc-tile-icon">🧾</span><span class="sc-tile-label">الفواتير والحركات</span></button>
+              <button class="sc-tile" data-sim-id="tile-reports"><span class="sc-tile-icon">📊</span><span class="sc-tile-label">تقارير</span></button>
+              <button class="sc-tile"><span></span><span class="sc-tile-label">Inbound operations</span></button>
+              <button class="sc-tile"><span></span><span class="sc-tile-label">Outbound operations</span></button>
+            </div>
+          </div>
+        </div>
+      `;
+    } else if (pos.screen === 'declare_start') {
+      screenHTML = `<div style="flex:1;display:flex;padding:22px 32px;gap:36px;"><div style="width:320px;">${renderNumpad('start-amount-numpad', 'إدخال المبلغ (SAR)', pos.numpadValue)}</div><div><div style="font-size:13px;color:#64748b;">المبلغ المعلن (العهدة)</div><div style="font-size:44px;font-weight:300;color:var(--ms-blue);">${pos.startAmount} SAR</div></div></div><div class="sc-appbar"><button class="sc-appbar-btn" data-sim-id="declare-start-save"><span class="ico">💾</span><span>حفظ</span></button></div>`;
+    } else if (pos.screen === 'tender_count') {
+      screenHTML = `<div style="flex:1;padding:24px 34px;"><h3 style="font-size:20px;margin-bottom:10px;">جرد الصندوق</h3><p style="color:#475569">اضغط حفظ في الشريط السفلي ثم قم بإغلاق الوردية.</p></div><div class="sc-appbar"><button class="sc-appbar-btn" data-sim-id="tender-count-save"><span class="ico">💾</span><span>حفظ</span></button></div>`;
+    } else if (pos.screen === 'change_password') {
+      screenHTML = `<div style="flex:1;padding:26px 36px;max-width:460px;"><h3 style="font-size:22px;font-weight:300;margin-bottom:18px;">تغيير كلمة المرور</h3><div class="sc-field"><label>كلمة مرور قديمة</label><input type="password" class="sc-input" data-sim-id="pwd-old" value="${pos.pwdOld}" /></div><div class="sc-field"><label>كلمة مرور جديدة</label><input type="password" class="sc-input" data-sim-id="pwd-new" value="${pos.pwdNew}" /></div><div class="sc-field"><label>تأكيد كلمة المرور الجديدة</label><input type="password" class="sc-input" data-sim-id="pwd-confirm" value="${pos.pwdConfirm}" /></div><button class="sc-btn-blue" data-sim-id="pwd-submit">موافق</button></div>`;
+    } else if (pos.screen === 'price_check' || pos.screen === 'inventory_lookup') {
+      const p = pos.lookupResultProduct;
+      const isInv = pos.screen === 'inventory_lookup';
+      screenHTML = `<div style="flex:1;display:flex;padding:24px 32px;gap:32px;"><div style="flex:1;">${p ? `<div style="background:#fff;border:1px solid #cbd5e1;padding:22px;max-width:500px;"><div style="font-size:12px;color:#64748b">${p.sku}</div><h3 style="font-size:22px;margin:6px 0 12px">${p.name}</h3>${isInv ? `<div style="font-size:28px;color:#dc2626;font-weight:700">الكمية الحالية في المتجر: ${p.stock} pcs</div>` : `<div style="font-size:40px;color:var(--ms-blue);font-weight:700">${p.price.toFixed(2)} SAR</div>`}</div>` : `<div style="color:#64748b;padding-top:32px">أدخل كود الصنف (1006) في لوحة البحث</div>`}</div>${!p ? `<div style="width:310px;background:#fff;border:1px solid #cbd5e1;padding:16px;"><div style="font-size:17px;margin-bottom:10px">بحث عن منتجات</div>${renderNumpad('lookup-numpad', 'إدخال المنتج', pos.numpadValue)}</div>` : ''}</div>`;
+    } else if (pos.screen === 'product_search_results') {
+      screenHTML = `<div style="flex:1;padding:14px 20px;overflow:auto;"><table class="sc-table"><thead><tr><th>رقم المنتج</th><th>اسم المنتج</th><th>السعر الأصلي</th><th>السعر الحالي</th></tr></thead><tbody>${PRODUCTS.map(p => `<tr class="${pos.selectedProductSku === p.sku ? 'selected' : ''}" data-sim-id="product-row-${p.sku}"><td>${p.sku}</td><td><strong>${p.name}</strong></td><td>${p.origPrice.toFixed(2)}</td><td><strong>${p.price.toFixed(2)}</strong></td></tr>`).join('')}</tbody></table></div><div class="sc-appbar">${pos.searchContext === 'sales' ? `<button class="sc-appbar-btn" data-sim-id="search-add-to-sale-btn"><span class="ico">➕</span><span>إضافة إلى البيع</span></button>` : `<button class="sc-appbar-btn" data-sim-id="search-select-btn"><span class="ico">✔</span><span>تحديد</span></button>`}</div>`;
+    } else if (pos.screen === 'journal') {
+      const inv = JOURNAL_INVOICES.find(j => j.receipt === pos.journalSelectedReceipt) || JOURNAL_INVOICES[0];
+      screenHTML = `<div style="flex:1;display:flex;flex-direction:column;padding:10px 18px;gap:10px;overflow:hidden;"><table class="sc-table"><thead><tr><th>تاريخ</th><th>السجل</th><th>النوع</th><th>الإيصال</th><th>الإجمالي</th></tr></thead><tbody>${JOURNAL_INVOICES.map(j => `<tr class="${j.receipt === inv.receipt ? 'selected' : ''}" data-sim-id="journal-row-${j.receipt}"><td>${j.date}</td><td>${j.register}</td><td>${j.type}</td><td><strong>${j.receipt}</strong></td><td><strong>${j.total.toFixed(2)}</strong></td></tr>`).join('')}</tbody></table><div class="sc-tabs"><button class="sc-tab ${pos.journalTab === 'lines' ? 'active' : ''}" data-sim-id="journal-tab-lines">البنود</button><button class="sc-tab ${pos.journalTab === 'payments' ? 'active' : ''}" data-sim-id="journal-tab-payments">المدفوعات</button></div><table class="sc-table">${pos.journalTab === 'lines' ? `<tbody>${inv.items.map(it => `<tr><td>${it.sku}</td><td>${it.name}</td><td>${it.qty}</td><td>${(it.price * it.qty).toFixed(2)}</td></tr>`).join('')}</tbody>` : `<tbody>${inv.payments.map(p => `<tr><td><strong>${p.method}</strong></td><td>${p.currency}</td><td><strong>${p.amount.toFixed(2)}</strong></td></tr>`).join('')}</tbody>`}</table></div><div class="sc-appbar"><button class="sc-appbar-btn" data-sim-id="journal-return-btn"><span class="ico">↩️</span><span>إرجاع</span></button><button class="sc-appbar-btn" data-sim-id="journal-print-btn"><span class="ico">🖨️</span><span>طباعة إيصال</span></button></div>`;
+    } else if (pos.screen === 'reports') {
+      screenHTML = `<div style="flex:1;overflow:auto;"><div class="sc-reports-grid">${REPORTS_LIST.map(r => `<button class="sc-report-tile" data-sim-id="${r.id}"><span>📊</span><span>${r.title}</span></button>`).join('')}</div></div>${pos.reportModal ? `<div class="sc-modal-overlay"><div style="width:560px;background:#fff;border-radius:6px;padding:20px;"><h3 style="margin-bottom:12px;">📊 ${pos.reportModal.title}</h3><table class="sc-table"><thead><tr>${pos.reportModal.cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${pos.reportModal.rows.map(row => `<tr>${row.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table><div style="margin-top:14px;text-align:left"><button class="sc-btn-blue" data-sim-id="report-modal-close">إغلاق</button></div></div></div>` : ''}`;
+    } else if (pos.screen === 'sales') {
+      const t = calcCartTotals();
+      const dueFmt = t.due < 0 ? `(${Math.abs(t.due).toFixed(2)})` : t.due.toFixed(2);
+      screenHTML = `
+        <div class="sc-sales-layout">
+          <div class="sc-sales-actions">${renderSalesActionsGrid()}</div>
+          <div class="sc-sales-main">
+            <div class="sc-tabs">
+              <button class="sc-tab ${pos.salesTab === 'lines' ? 'active' : ''}" data-sim-id="sales-tab-lines">البنود</button>
+              <button class="sc-tab ${pos.salesTab === 'payments' ? 'active' : ''}" data-sim-id="sales-tab-payments">المدفوعات (${pos.payments.filter(p => !p.voided).length})</button>
+            </div>
+            <div class="sc-table-wrap">
+              ${pos.salesTab === 'lines' ? (pos.cart.length === 0 ? `<div class="sc-empty-cart"><div>إضافة منتجات إلى هذه الحركة</div></div>` : `<table class="sc-table"><thead><tr><th>صنف</th><th>الكمية</th><th>السعر الأصلي</th><th>مبلغ الضريبة</th><th>الإجمالي مضافاً إليه الضريبة</th></tr></thead><tbody>${pos.cart.map((item, idx) => { const lt = +(item.price * item.qty).toFixed(2); const lv = +(lt - lt / 1.15).toFixed(2); const exp = pos.expandedCartIdx === idx; return `<tr class="${pos.selectedCartIdx === idx ? 'selected' : ''} ${item.voided ? 'voided' : ''}" data-sim-id="cart-row-${idx}"><td><button class="sc-expand-btn" data-sim-id="cart-expand-${idx}">${exp ? '⌄' : '‹'}</button><strong>${item.name}</strong></td><td>${item.qty}</td><td>${item.origPrice.toFixed(2)}</td><td>${lv.toFixed(2)}</td><td><strong>${lt < 0 ? `(${Math.abs(lt).toFixed(2)})` : lt.toFixed(2)}</strong></td></tr>${exp ? `<tr class="sc-discount-subrow"><td colspan="5">🏷️ تخفيضات من 30% إلى 75% (50.00%) ${pos.couponApplied ? `+ كوبون ${pos.couponApplied}` : ''}</td></tr>` : ''}`; }).join('')}</tbody></table>`) : `<table class="sc-table"><thead><tr><th>طريقة الدفع</th><th>العملة</th><th>المبلغ</th></tr></thead><tbody>${pos.payments.map((p, idx) => `<tr class="${pos.selectedPaymentIdx === idx ? 'selected' : ''} ${p.voided ? 'voided' : ''}" data-sim-id="payment-row-${idx}"><td><strong>${p.method}</strong></td><td>SAR</td><td><strong>${p.amount.toFixed(2)}</strong></td></tr>`).join('')}</tbody></table>`}
+            </div>
+            <div class="sc-sales-footer">
+              <div>
+                <div class="sc-totals-grid"><span class="lbl">الإجمالي الفرعي</span><span class="val">${t.subtotal.toFixed(2)}</span><span class="lbl">البنود</span><span class="val">${t.linesCount}</span><span class="lbl">الضريبة</span><span class="val">${t.vat.toFixed(2)}</span><span class="lbl">الخصومات</span><span class="val">${t.totalDiscount.toFixed(2)}</span></div>
+                <div class="sc-due-row"><span style="font-size:13px;color:#475569;font-weight:600">المبلغ المستحق</span><button class="sc-due-btn" data-sim-id="sales-amount-due-btn">${dueFmt}</button></div>
+              </div>
+              <div class="sc-customer-card">${pos.customer ? `<div class="sc-cust-name">👤 ${pos.customer.name}</div><div class="sc-cust-id">${pos.customer.id} • ${pos.customer.phone}</div>` : `<div style="font-size:12px;color:#475569">إضافة عميل إلى هذه الحركة</div>`}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    } else if (pos.screen === 'cash_payment') {
+      const t = calcCartTotals();
+      screenHTML = `<div style="flex:1;display:flex;padding:26px 36px;gap:48px;justify-content:center;"><div><div style="font-size:14px;color:#64748b;">المبلغ المستحق</div><div style="font-size:44px;color:var(--ms-blue);">${t.due.toFixed(2)}</div></div><div style="width:330px;">${renderNumpad('cash-numpad', 'مبلغ الدفع (SAR)', pos.numpadValue || t.due.toFixed(2))}</div></div>`;
+    } else if (pos.screen === 'customer_search') {
+      screenHTML = `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;"><div>${pos.custSearchedAllStores ? 'لم يتم العثور على العميل في جميع المتاجر' : 'لم يتم العثور على أي شيء لعرضه هنا'}</div><button class="sc-btn-blue" data-sim-id="cust-create-new-btn">إنشاء عميل جديد</button></div><div class="sc-appbar"><button class="sc-appbar-btn" data-sim-id="cust-advanced-search-btn"><span class="ico">🔍</span><span>بحث متقدم</span></button></div>`;
+    } else if (pos.screen === 'customer_create') {
+      screenHTML = `<div style="flex:1;padding:22px 34px;max-width:500px;"><h3 style="margin-bottom:14px;">عميل جديد</h3><div class="sc-field"><label>نوع العميل *</label><div style="display:flex;gap:8px;"><button class="${pos.custType === 'المؤسسة' ? 'sc-btn-blue' : 'sc-btn-white'}" style="flex:1" data-sim-id="cust-type-org">المؤسسة</button><button class="${pos.custType === 'الشخص' ? 'sc-btn-blue' : 'sc-btn-white'}" style="flex:1" data-sim-id="cust-type-person">الشخص</button></div></div><div class="sc-field"><label>الاسم الأول *</label><input type="text" class="sc-input" data-sim-id="cust-first-name" value="${pos.custFirstName}" /></div><div class="sc-field"><label>رقم الهاتف *</label><input type="text" class="sc-input" value="${pos.custPhone}" readonly /></div></div><div class="sc-appbar"><button class="sc-appbar-btn" data-sim-id="cust-save-add-btn"><span class="ico">💾</span><span>حفظ وإضافة</span></button></div>`;
+    } else if (pos.screen === 'recall_suspended') {
+      screenHTML = `<div style="flex:1;padding:16px 22px;"><h3 style="margin-bottom:12px;">الحركات المعلقة</h3><table class="sc-table"><thead><tr><th></th><th>الإيصال</th><th>اسم العميل</th><th>الإجمالي</th></tr></thead><tbody>${pos.suspendedList.map((s, idx) => `<tr class="${pos.suspendedSelected ? 'selected' : ''}" data-sim-id="suspended-row-${idx}"><td><input type="checkbox" ${pos.suspendedSelected ? 'checked' : ''} style="pointer-events:none"/></td><td><strong>${s.receipt}</strong></td><td>${s.customerName}</td><td>${s.total.toFixed(2)}</td></tr>`).join('')}</tbody></table></div><div class="sc-appbar"><button class="sc-appbar-btn" data-sim-id="recall-restore-btn"><span class="ico">↩️</span><span>استرداد</span></button></div>`;
+    } else if (pos.screen === 'all_discounts') {
+      screenHTML = `<div style="flex:1;padding:18px 24px;"><h3 style="margin-bottom:12px;">ترقية — كافة الخصومات</h3><table class="sc-table"><thead><tr><th>الاسم</th><th>النوع</th><th>الانتهاء</th></tr></thead><tbody><tr><td>اشتري حبة واحصل على حبتين مجاناً</td><td>أقل تكلفة</td><td>07/29/2026</td></tr><tr class="selected"><td>تخفيضات من 30% إلى 75% على جميع الأصناف</td><td>الخصم</td><td>12/31/2154</td></tr></tbody></table></div>`;
+    } else if (pos.screen === 'return_items') {
+      screenHTML = `<div style="flex:1;padding:16px 24px;"><h3 style="margin-bottom:10px;">المنتجات القابلة للإرجاع</h3><table class="sc-table"><thead><tr><th>تحديد</th><th>الصنف</th><th>السعر</th></tr></thead><tbody>${pos.returnSourceInvoice.items.map((it, idx) => `<tr class="${pos.returnCheckedIndices.has(idx) ? 'selected' : ''}" data-sim-id="return-item-${idx}"><td><input type="checkbox" ${pos.returnCheckedIndices.has(idx) ? 'checked' : ''} style="pointer-events:none"/></td><td><strong>${it.name}</strong></td><td>${it.price.toFixed(2)}</td></tr>`).join('')}</tbody></table></div><div class="sc-appbar"><button class="sc-appbar-btn" data-sim-id="return-select-all-btn"><span class="ico">☑️</span><span>تحديد الكل</span></button><button class="sc-appbar-btn" data-sim-id="return-confirm-items-btn"><span class="ico">↩️</span><span>إرجاع</span></button></div>`;
+    }
+
+    $scRoot.innerHTML = `
+      ${renderTopBar()}
+      <div class="sc-body">
+        ${circuitSvgHTML()}
+        ${renderRightRail()}
+        <div class="sc-canvas">${screenHTML}</div>
+        ${pos.screen === 'home' || pos.screen === 'sales' ? deraahWatermarkHTML() : ''}
+        ${renderDrawer()}
+        ${renderReceiptModal()}
+      </div>
+    `;
+    bindStoreEvents();
+    highlightExpectedIfNeeded();
+  }
+
+  function executePosAction(simId, valueOverride) {
+    switch (simId) {
+      case 'signin-operator': if (valueOverride !== undefined) pos.signinOperator = valueOverride; return;
+      case 'signin-password': if (valueOverride !== undefined) pos.signinPassword = valueOverride; return;
+      case 'signin-submit': pos.drawer = 'shift_not_open'; break;
+      case 'drawer-open-new-shift': pos.drawer = null; pos.numpadValue = ''; pos.startAmount = '0.00'; pos.screen = 'declare_start'; break;
+      case 'start-amount-numpad': pos.startAmount = Number(valueOverride || pos.numpadValue || 400).toFixed(2); pos.numpadValue = ''; break;
+      case 'declare-start-save': pos.shiftOpen = true; pos.screen = 'home'; pos.receiptModal = { title: 'إيصال العهدة', lines: [['مبلغ البدء', `${pos.startAmount} SAR`], ['الحالة', 'الوردية مفتوحة ✓']] }; break;
+      case 'tile-tender-count': pos.screen = 'tender_count'; break;
+      case 'tender-count-save': pos.screen = 'home'; break;
+      case 'tile-close-shift': pos.shiftOpen = false; pos.receiptModal = { title: 'Z REPORT — إغلاق الوردية', lines: [['الإجمالي', '8,240.00 SAR'], ['الحالة', 'مغلقة ✓']] }; break;
+      case 'tile-x-report': pos.receiptModal = { title: 'X REPORT — الوردية الحالية', lines: [['نقدي', '1,340.00 SAR'], ['شبكة', '2,890.00 SAR'], ['الإجمالي', '4,230.00 SAR']] }; break;
+      case 'tile-z-report': pos.receiptModal = { title: 'Z REPORT — آخر وردية مغلقة', lines: [['نقدي', '3,120.00 SAR'], ['شبكة', '6,480.00 SAR'], ['الصافي', '9,600.00 SAR']] }; break;
+      case 'receipt-close': pos.receiptModal = null; break;
+      case 'tile-change-password': pos.screen = 'change_password'; break;
+      case 'pwd-old': if (valueOverride !== undefined) pos.pwdOld = valueOverride; return;
+      case 'pwd-new': if (valueOverride !== undefined) pos.pwdNew = valueOverride; return;
+      case 'pwd-confirm': if (valueOverride !== undefined) pos.pwdConfirm = valueOverride; return;
+      case 'pwd-submit': pos.screen = 'home'; break;
+      case 'tile-hardware-station': pos.drawer = 'hardware_station'; break;
+      case 'hw-manage-btn': pos.drawer = 'hardware_manage'; break;
+      case 'hw-toggle': pos.hardwareEnabled = !pos.hardwareEnabled; break;
+      case 'hw-ok-btn': case 'drawer-close': pos.drawer = null; break;
+      case 'tile-price-check': pos.searchContext = 'price_check'; pos.lookupResultProduct = null; pos.numpadValue = ''; pos.screen = 'price_check'; break;
+      case 'tile-inventory-lookup': pos.searchContext = 'inventory_lookup'; pos.lookupResultProduct = null; pos.numpadValue = ''; pos.screen = 'inventory_lookup'; break;
+      case 'lookup-numpad': pos.selectedProductSku = null; pos.numpadValue = ''; pos.screen = 'product_search_results'; break;
+      case 'search-select-btn': pos.lookupResultProduct = PRODUCTS.find(p => p.sku === pos.selectedProductSku) || PRODUCTS[0]; pos.screen = pos.searchContext === 'inventory_lookup' ? 'inventory_lookup' : 'price_check'; break;
+      case 'nav-home': pos.navOpen = false; pos.drawer = null; pos.screen = 'home'; break;
+      case 'nav-hamburger': pos.navOpen = !pos.navOpen; break;
+      case 'nav-sales-transaction': case 'rail-sales': pos.navOpen = false; pos.searchContext = 'sales'; pos.screen = 'sales'; break;
+      case 'topbar-search-input': if (valueOverride !== undefined) pos.searchQuery = valueOverride; pos.searchDropdownOpen = pos.searchQuery.trim().length > 0; break;
+      case 'search-dropdown-products': pos.searchDropdownOpen = false; pos.searchContext = 'sales'; pos.selectedProductSku = null; pos.screen = 'product_search_results'; break;
+      case 'search-dropdown-customers': pos.searchDropdownOpen = false; pos.custSearchedAllStores = false; pos.screen = 'customer_search'; break;
+      case 'search-add-to-sale-btn': { const prod = PRODUCTS.find(p => p.sku === pos.selectedProductSku) || PRODUCTS[1]; pos.cart.push({ sku: prod.sku, name: prod.name, qty: 1, origPrice: prod.origPrice, price: prod.price, voided: false }); pos.selectedCartIdx = pos.cart.length - 1; pos.drawer = 'select_salesman'; break; }
+      case 'salesman-3535': pos.salesman = 'محمد إبراهيم عبدالفتاح 3535'; break;
+      case 'salesman-go-tx': pos.drawer = null; pos.screen = 'sales'; break;
+      case 'sales-tile-set-qty': pos.numpadValue = ''; pos.drawer = 'change_qty'; break;
+      case 'qty-numpad': { const q = Math.max(1, parseInt(valueOverride || pos.numpadValue || '2', 10)); if (pos.cart[pos.selectedCartIdx]) pos.cart[pos.selectedCartIdx].qty = q; pos.drawer = null; pos.numpadValue = ''; break; }
+      case 'cust-advanced-search-btn': pos.drawer = 'cust_advanced'; break;
+      case 'cust-scope-all-stores': pos.custSearchScope = 'all_stores'; break;
+      case 'cust-scope-this-store': pos.custSearchScope = 'this_store'; break;
+      case 'cust-advanced-apply': pos.custSearchedAllStores = pos.custSearchScope === 'all_stores'; pos.drawer = null; break;
+      case 'cust-create-new-btn': pos.custType = 'المؤسسة'; pos.custFirstName = ''; pos.screen = 'customer_create'; break;
+      case 'cust-type-person': pos.custType = 'الشخص'; break;
+      case 'cust-first-name': if (valueOverride !== undefined) pos.custFirstName = valueOverride; return;
+      case 'cust-save-add-btn': pos.customer = { id: 'CU0105388225', name: pos.custFirstName || 'أحمد', phone: pos.custPhone }; pos.screen = 'sales'; break;
+      case 'sales-tile-void-line': if (pos.cart[pos.selectedCartIdx]) pos.cart[pos.selectedCartIdx].voided = !pos.cart[pos.selectedCartIdx].voided; break;
+      case 'sales-tile-coupon': pos.numpadValue = ''; pos.drawer = 'add_coupon'; break;
+      case 'coupon-numpad': pos.couponApplied = valueOverride || pos.numpadValue || '5020'; pos.drawer = null; pos.numpadValue = ''; break;
+      case 'sales-tile-show-offers': pos.screen = 'all_discounts'; break;
+      case 'sales-tab-lines': pos.salesTab = 'lines'; break;
+      case 'sales-tab-payments': pos.salesTab = 'payments'; break;
+      case 'sales-tile-cash': pos.numpadValue = ''; pos.screen = 'cash_payment'; break;
+      case 'cash-numpad': { const amt = parseFloat(valueOverride || pos.numpadValue || calcCartTotals().due); pos.payments.push({ method: 'نقدي', amount: amt, voided: false }); pos.salesTab = 'payments'; pos.selectedPaymentIdx = pos.payments.length - 1; pos.numpadValue = ''; pos.screen = 'sales'; if (calcCartTotals().due <= 0.01) pos.drawer = 'loyalty_program'; break; }
+      case 'sales-tile-void-payment': if (pos.selectedPaymentIdx !== null && pos.payments[pos.selectedPaymentIdx]) pos.payments[pos.selectedPaymentIdx].voided = true; break;
+      case 'loyalty-mokafaati': case 'loyalty-none': case 'loyalty-qitaf': pos.drawer = null; pos.receiptModal = { title: 'تم إصدار الفاتورة بنجاح', lines: [['الولاء', 'Mokafaati ✓'], ['المدفوع', `${calcCartTotals().finalTotal.toFixed(2)} SAR`]] }; break;
+      case 'sales-tile-qitaf': pos.salesSubmenu = 'qitaf'; break;
+      case 'qitaf-redeem-btn': pos.drawer = 'qitaf_phone'; break;
+      case 'qitaf-customer-phone': pos.numpadValue = ''; pos.drawer = 'qitaf_otp'; break;
+      case 'qitaf-otp-numpad': pos.numpadValue = ''; pos.drawer = 'qitaf_amount'; break;
+      case 'qitaf-amount-numpad': pos.qitafAmount = parseFloat(valueOverride || pos.numpadValue || '10'); pos.numpadValue = ''; pos.drawer = 'qitaf_order'; break;
+      case 'qitaf-pay-confirm': pos.payments.push({ method: 'قطاف', amount: pos.qitafAmount || 10, voided: false }); pos.salesTab = 'payments'; pos.drawer = null; pos.salesSubmenu = null; break;
+      case 'sales-tile-tamara': pos.salesSubmenu = 'tamara'; break;
+      case 'tamara-installment-btn': pos.drawer = 'tamara_phone'; break;
+      case 'tamara-customer-phone': pos.drawer = 'tamara_order'; break;
+      case 'tamara-pay-btn': pos.drawer = pos.tamaraCustomerReady ? null : 'tamara_pending_error'; break;
+      case 'tamara-error-ok': pos.drawer = null; pos.salesSubmenu = null; break;
+      case 'sales-tile-suspend': pos.cart = []; pos.customer = null; pos.payments = []; pos.tamaraCustomerReady = true; break;
+      case 'sales-tile-recall': pos.suspendedSelected = false; pos.screen = 'recall_suspended'; break;
+      case 'suspended-row-0': pos.suspendedSelected = true; break;
+      case 'recall-restore-btn': { const s = pos.suspendedList[0]; pos.cart = JSON.parse(JSON.stringify(s.cart)); pos.customer = JSON.parse(JSON.stringify(s.customer)); pos.screen = 'sales'; break; }
+      case 'sales-tile-void-tx': pos.drawer = 'void_tx_confirm'; break;
+      case 'void-tx-yes': pos.cart = []; pos.payments = []; pos.customer = null; pos.drawer = null; break;
+      case 'void-tx-no': pos.drawer = null; break;
+      case 'submenu-back': pos.salesSubmenu = null; break;
+      case 'tile-journal': pos.journalTab = 'lines'; pos.screen = 'journal'; break;
+      case 'journal-tab-lines': pos.journalTab = 'lines'; break;
+      case 'journal-tab-payments': pos.journalTab = 'payments'; break;
+      case 'journal-print-btn': pos.receiptModal = { title: 'طباعة نسخة إيصال', lines: [['الإيصال', pos.journalSelectedReceipt], ['الحالة', 'تمت الطباعة ✓']] }; break;
+      case 'journal-return-btn': pos.returnSourceInvoice = JOURNAL_INVOICES.find(j => j.receipt === pos.journalSelectedReceipt) || JOURNAL_INVOICES[1]; pos.returnCheckedIndices = new Set(); pos.screen = 'return_items'; break;
+      case 'return-select-all-btn': pos.returnSourceInvoice.items.forEach((_, idx) => pos.returnCheckedIndices.add(idx)); break;
+      case 'return-confirm-items-btn': { const chosen = pos.returnSourceInvoice.items.filter((_, idx) => pos.returnCheckedIndices.has(idx)); const list = chosen.length ? chosen : [pos.returnSourceInvoice.items[pos.returnSourceInvoice.items.length - 1]]; pos.cart = list.map(it => ({ ...it, qty: -1, voided: false })); pos.customer = pos.returnSourceInvoice.customer; pos.payments = []; pos.salesTab = 'lines'; pos.screen = 'sales'; break; }
+      case 'sales-amount-due-btn': if (calcCartTotals().due < 0) { pos.refundMethodSelected = null; pos.drawer = 'refund_payment'; } break;
+      case 'refund-cash-option': pos.refundMethodSelected = 'نقدي'; break;
+      case 'refund-confirm-enter': pos.drawer = null; pos.receiptModal = { title: 'إيصال مرتجع — تم الاسترداد', lines: [['طريقة الاسترداد', 'نقدي'], ['المبلغ المسترد', '-149.00 SAR ✓']] }; break;
+      case 'tile-reports': pos.reportModal = null; pos.screen = 'reports'; break;
+      case 'report-modal-close': pos.reportModal = null; break;
+      default:
+        if (simId.startsWith('product-row-')) pos.selectedProductSku = simId.replace('product-row-', '');
+        else if (simId.startsWith('journal-row-')) pos.journalSelectedReceipt = simId.replace('journal-row-', '');
+        else if (simId.startsWith('report-')) pos.reportModal = REPORTS_LIST.find(r => r.id === simId) || null;
+        else if (simId.startsWith('cart-row-')) pos.selectedCartIdx = parseInt(simId.replace('cart-row-', ''), 10);
+        else if (simId.startsWith('cart-expand-')) { const i = parseInt(simId.replace('cart-expand-', ''), 10); pos.expandedCartIdx = pos.expandedCartIdx === i ? null : i; }
+        else if (simId.startsWith('payment-row-')) pos.selectedPaymentIdx = parseInt(simId.replace('payment-row-', ''), 10);
+        else if (simId.startsWith('return-item-')) { const i = parseInt(simId.replace('return-item-', ''), 10); if (pos.returnCheckedIndices.has(i)) pos.returnCheckedIndices.delete(i); else pos.returnCheckedIndices.add(i); }
+    }
+    renderStoreCommerce();
+  }
+
+  let toastTimer = null;
+  function showToast(msg, isError) {
+    clearTimeout(toastTimer);
+    $practiceToast.textContent = msg;
+    $practiceToast.className = `practice-toast ${isError ? 'error' : 'ok'}`;
+    $practiceToast.style.display = 'block';
+    toastTimer = setTimeout(() => { $practiceToast.style.display = 'none'; }, 1900);
+  }
+
+  function highlightExpectedIfNeeded() {
+    $scWindow.querySelectorAll('.sim-target-highlight').forEach(el => el.classList.remove('sim-target-highlight'));
+    if (mode === 'demo' && currentLesson.steps[stepIndex]) {
+      const targetEl = $scRoot.querySelector(`[data-sim-id="${currentLesson.steps[stepIndex].target}"]`);
+      if (targetEl) targetEl.classList.add('sim-target-highlight');
+    }
+  }
+
+  function getCurrentInputValue(targetId) {
+    const inp = $scRoot.querySelector(`input[data-sim-id="${targetId}"]`);
+    if (inp) return inp.value.trim();
+    if (targetId === 'signin-operator') return (pos.signinOperator || '').trim();
+    if (targetId === 'signin-password') return (pos.signinPassword || '').trim();
+    if (targetId === 'pwd-old') return (pos.pwdOld || '').trim();
+    if (targetId === 'pwd-new') return (pos.pwdNew || '').trim();
+    if (targetId === 'pwd-confirm') return (pos.pwdConfirm || '').trim();
+    if (targetId === 'cust-first-name') return (pos.custFirstName || '').trim();
+    if (targetId === 'topbar-search-input') return (pos.searchQuery || '').trim();
+    return '';
+  }
+
+  function handleUserAction(simId, valueOverride) {
+    if (mode === 'demo') return;
+    if (mode !== 'practice') { executePosAction(simId, valueOverride); return; }
+
+    // Smart auto-advance for flexible typing steps:
+    // If current step(s) are 'type' and the user already typed ANY non-empty value,
+    // clicking the next field/button automatically completes the filled type step(s)!
+    while (currentLesson.steps[stepIndex] && currentLesson.steps[stepIndex].action === 'type' && simId !== currentLesson.steps[stepIndex].target) {
+      const filled = getCurrentInputValue(currentLesson.steps[stepIndex].target);
+      if (filled.length > 0) {
+        executePosAction(currentLesson.steps[stepIndex].target, filled);
+        stepIndex++;
+        renderPlayerStepsBar();
+      } else {
+        break;
+      }
+    }
+
+    const expected = currentLesson.steps[stepIndex];
+    if (!expected) return;
+
+    if (simId === expected.target) {
+      if (expected.action === 'type') {
+        const got = String(valueOverride ?? getCurrentInputValue(simId)).trim();
+        if (got.length > 0) {
+          executePosAction(simId, got);
+          advancePracticeStep();
+        } else {
+          mistakes++;
+          playChime(false);
+          showToast(expected.hint, true);
+        }
+      } else if (expected.action === 'numpad') {
+        const got = String(valueOverride ?? '').trim();
+        const num = Number(got);
+        // Accept ANY non-empty valid positive number (for partial cash step 2 of lesson 12, cap to < due so split payment still works!)
+        if (got.length > 0 && !Number.isNaN(num) && num > 0) {
+          let effectiveVal = got;
+          if (currentLesson.id === '12-cash-split-void-payment' && expected.id === 's2' && num >= calcCartTotals().due) {
+            effectiveVal = String(Math.max(1, Math.floor(calcCartTotals().due - 10)));
+          }
+          if (currentLesson.id === '12-cash-split-void-payment' && expected.id === 's6' && num < calcCartTotals().due) {
+            effectiveVal = String(calcCartTotals().due);
+          }
+          executePosAction(simId, effectiveVal);
+          advancePracticeStep();
+        } else {
+          mistakes++;
+          playChime(false);
+          showToast(expected.hint, true);
+        }
+      } else {
+        executePosAction(simId, valueOverride);
+        advancePracticeStep();
+      }
+    } else {
+      // Allow clicking ANY product row, salesman, or invoice row if the user is on a select_row step? Keep exact target for buttons, flexible for inputs!
+      mistakes++;
+      playChime(false);
+      const clickedEl = $scRoot.querySelector(`[data-sim-id="${simId}"]`);
+      if (clickedEl) { clickedEl.classList.add('sim-wrong-shake'); setTimeout(() => clickedEl.classList.remove('sim-wrong-shake'), 340); }
+      showToast(expected.hint, true);
+    }
+  }
+
+  function advancePracticeStep() {
+    playChime(true);
+    stepIndex++;
+    renderPlayerStepsBar();
+    if (stepIndex >= currentLesson.steps.length) {
+      finishExam();
+      return;
+    }
+    const next = currentLesson.steps[stepIndex];
+    $captionBadge.textContent = `${stepIndex + 1} / ${currentLesson.steps.length}`;
+    $captionText.textContent = next.label;
+  }
+
+  function bindStoreEvents() {
+    $scRoot.querySelectorAll('[data-sim-id]').forEach(el => {
+      const id = el.getAttribute('data-sim-id');
+      if (el.tagName === 'INPUT') {
+        el.addEventListener('input', (e) => {
+          const val = e.target.value;
+          if (id === 'signin-operator') pos.signinOperator = val;
+          else if (id === 'signin-password') pos.signinPassword = val;
+          else if (id === 'pwd-old') pos.pwdOld = val;
+          else if (id === 'pwd-new') pos.pwdNew = val;
+          else if (id === 'pwd-confirm') pos.pwdConfirm = val;
+          else if (id === 'cust-first-name') pos.custFirstName = val;
+          else if (id === 'topbar-search-input') {
+            pos.searchQuery = val;
+            pos.searchDropdownOpen = val.trim().length > 0;
+            const wrap = el.closest('.sc-search-wrap');
+            let dd = wrap.querySelector('.sc-search-dropdown');
+            if (pos.searchDropdownOpen) {
+              if (!dd) { dd = document.createElement('div'); dd.className = 'sc-search-dropdown'; wrap.appendChild(dd); }
+              dd.innerHTML = `<div class="sc-search-drop-item" data-sim-id="search-dropdown-products"><span>🏷️</span> <strong>المنتجات:</strong> <span>${val}</span></div><div class="sc-search-drop-item" data-sim-id="search-dropdown-customers"><span>👤</span> <strong>العملاء:</strong> <span>${val}</span></div>`;
+              dd.querySelectorAll('[data-sim-id]').forEach(item => { item.onclick = (ev) => { ev.stopPropagation(); handleUserAction(item.getAttribute('data-sim-id')); }; });
+            } else if (dd) dd.remove();
+          }
+          // Do NOT force-match exact hardcoded text — let user finish typing freely and press Enter or move to next field/button!
+        });
+        el.addEventListener('focus', () => {
+          if (mode === 'practice') {
+            const exp = currentLesson.steps[stepIndex];
+            if (exp && exp.action === 'type' && exp.target !== id) {
+              const filled = getCurrentInputValue(exp.target);
+              if (filled.length > 0) {
+                executePosAction(exp.target, filled);
+                advancePracticeStep();
+              }
+            }
+          }
+        });
+        el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && mode === 'practice') handleUserAction(id, el.value); });
+        return;
+      }
+
+      if (el.classList.contains('sc-numpad-wrap')) {
+        el.querySelectorAll('[data-numpad-key]').forEach(btn => {
+          btn.onclick = (e) => {
+            if (mode === 'demo') return; // let bubble to pause demo!
+            e.stopPropagation();
+            const k = btn.getAttribute('data-numpad-key');
+            if (k === 'enter') {
+              const submitted = pos.numpadValue || (id === 'cash-numpad' ? String(calcCartTotals().due) : '');
+              handleUserAction(id, submitted);
+            } else {
+              if (k === 'clear') pos.numpadValue = '';
+              else if (k === 'back') pos.numpadValue = pos.numpadValue.slice(0, -1);
+              else pos.numpadValue += k;
+              const disp = el.querySelector('#numpadDisplay');
+              if (disp) disp.textContent = pos.numpadValue || '0';
+            }
+          };
+        });
+        return;
+      }
+
+      el.addEventListener('click', (e) => {
+        if (mode === 'demo') return; // allow click anywhere on screen to pause demo!
+        e.stopPropagation();
+        handleUserAction(id);
+      });
+    });
+  }
+
+  // ==================== FAST 1-2-3 ANIMATED DEMO ====================
+  const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+  async function waitIfPaused(token) {
+    while (demoPaused && token === demoToken) await sleep(120);
+  }
+
+  function getRelativeCenter(el) {
+    const winRect = $scWindow.getBoundingClientRect();
+    const elRect = el.getBoundingClientRect();
+    return { x: elRect.left - winRect.left + elRect.width / 2, y: elRect.top - winRect.top + elRect.height / 2 };
+  }
+
+  async function moveCursorTo(el, token) {
+    if (!el || token !== demoToken) return;
+    await waitIfPaused(token);
+    if (token !== demoToken) return;
+    const { x, y } = getRelativeCenter(el);
+    $simCursor.classList.add('visible');
+    $simCursor.style.left = `${x - 4}px`;
+    $simCursor.style.top = `${y - 2}px`;
+    await sleep(560);
+    await waitIfPaused(token);
+  }
+
+  async function animateClickAt(el, token) {
+    if (!el || token !== demoToken) return;
+    await waitIfPaused(token);
+    if (token !== demoToken) return;
+    const { x, y } = getRelativeCenter(el);
+    $simCursor.classList.add('clicking');
+    $simRipple.style.left = `${x}px`;
+    $simRipple.style.top = `${y}px`;
+    $simRipple.classList.remove('animate');
+    void $simRipple.offsetWidth;
+    $simRipple.classList.add('animate');
+    playChime(true);
+    await sleep(180);
+    $simCursor.classList.remove('clicking');
+    await sleep(120);
+  }
+
+  async function runDemo() {
+    demoToken++;
+    const token = demoToken;
+    stopAudio();
+    mode = 'demo';
+    demoPaused = false;
+    stepIndex = 0;
+    $pauseHud.style.display = 'none';
+    $simOverlay.style.display = 'none';
+    $floatingCaption.classList.remove('practice-mode');
+    resetPosState(currentLesson);
+    renderStoreCommerce();
+    renderPlayerStepsBar();
+
+    for (let i = 0; i < currentLesson.steps.length; i++) {
+      if (token !== demoToken) return;
+      stepIndex = i;
+      const step = currentLesson.steps[i];
+      renderPlayerStepsBar();
+      highlightExpectedIfNeeded();
+      $captionBadge.textContent = `${i + 1} / ${currentLesson.steps.length}`;
+      $captionText.textContent = step.label;
+      await waitIfPaused(token);
+
+      const speechP = speakStep(currentLesson.id, step);
+      const targetEl = $scRoot.querySelector(`[data-sim-id="${step.target}"]`);
+      if (targetEl) {
+        await moveCursorTo(targetEl, token);
+        if (token !== demoToken) return;
+        if (step.action === 'type') {
+          await animateClickAt(targetEl, token);
+          let built = '';
+          for (const ch of String(step.value)) {
+            if (token !== demoToken) return;
+            await waitIfPaused(token);
+            built += ch;
+            targetEl.value = built;
+            executePosAction(step.target, built);
+            await sleep(65);
+          }
+          if (step.target === 'topbar-search-input') renderStoreCommerce();
+        } else if (step.action === 'numpad') {
+          pos.numpadValue = '';
+          for (const d of String(step.value).split('')) {
+            if (token !== demoToken) return;
+            const keyBtn = $scRoot.querySelector(`[data-sim-id="${step.target}"] [data-numpad-key="${d}"]`);
+            if (keyBtn) {
+              await moveCursorTo(keyBtn, token);
+              await animateClickAt(keyBtn, token);
+              pos.numpadValue += d;
+              const disp = $scRoot.querySelector('#numpadDisplay');
+              if (disp) disp.textContent = pos.numpadValue;
+            }
+          }
+          const enterBtn = $scRoot.querySelector(`[data-sim-id="${step.target}"] [data-numpad-key="enter"]`);
+          if (enterBtn) { await moveCursorTo(enterBtn, token); await animateClickAt(enterBtn, token); }
+          executePosAction(step.target, step.value);
+        } else {
+          await animateClickAt(targetEl, token);
+          executePosAction(step.target);
+        }
+      }
+
+      await speechP;
+      if (token !== demoToken) return;
+      await waitIfPaused(token);
+      await sleep(220);
+    }
+
+    $simCursor.classList.remove('visible');
+    showDemoComplete();
+  }
+
+  function showDemoComplete() {
+    pos.receiptModal = null;
+    renderStoreCommerce();
+    $simOverlay.innerHTML = `
+      <div class="sim-dialog">
+        <div class="sim-dialog-icon">✓</div>
+        <h2>جاهز للاختبار؟</h2>
+        <p>${currentLesson.title} — ${currentLesson.policyNote}</p>
+        <div class="sim-dialog-btns">
+          <button class="btn-lms green" id="ovExam">اختبار</button>
+          <button class="btn-lms ghost" id="ovReplay">↻ إعادة</button>
+        </div>
+      </div>
+    `;
+    $simOverlay.style.display = 'flex';
+    document.getElementById('ovExam').onclick = startExam;
+    document.getElementById('ovReplay').onclick = runDemo;
+  }
+
+  function startExam() {
+    demoToken++;
+    stopAudio();
+    mode = 'practice';
+    demoPaused = false;
+    stepIndex = 0;
+    mistakes = 0;
+    $pauseHud.style.display = 'none';
+    $simOverlay.style.display = 'none';
+    $simCursor.classList.remove('visible');
+    $floatingCaption.classList.add('practice-mode');
+    resetPosState(currentLesson);
+    renderStoreCommerce();
+    renderPlayerStepsBar();
+    const first = currentLesson.steps[0];
+    $captionBadge.textContent = `اختبار 1 / ${currentLesson.steps.length}`;
+    $captionText.textContent = first.label;
+  }
+
+  function finishExam() {
+    pos.receiptModal = null;
+    renderStoreCommerce();
+    const total = currentLesson.steps.length;
+    const accuracy = Math.max(50, Math.round((total / (total + mistakes)) * 100));
+    completedMap[currentLesson.id] = { accuracy };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(completedMap));
+
+    const idx = CURRICULUM.lessons.findIndex(l => l.id === currentLesson.id);
+    const next = CURRICULUM.lessons[idx + 1];
+
+    $simOverlay.innerHTML = `
+      <div class="sim-dialog">
+        <div class="sim-dialog-icon success">✓</div>
+        <h2>أتممت الدرس بنجاح!</h2>
+        <p>دقة التنفيذ: <strong>${accuracy}%</strong> • أصبح كارت هذا الدرس باللون الأخضر في قائمة الدروس.</p>
+        <div class="sim-dialog-btns">
+          <button class="btn-lms green" id="ovBackCards">العودة للدروس</button>
+          ${next ? `<button class="btn-lms primary" id="ovNextLesson">الدرس التالي ←</button>` : ''}
+        </div>
+      </div>
+    `;
+    $simOverlay.style.display = 'flex';
+    document.getElementById('ovBackCards').onclick = showDashboard;
+    if (next) document.getElementById('ovNextLesson').onclick = () => openLesson(next);
+  }
+
+  $btnBackToCards.onclick = showDashboard;
+  $btnReplay.onclick = runDemo;
+  $btnExam.onclick = startExam;
+  $btnMute.onclick = () => {
+    muted = !muted;
+    if (muted) stopAudio();
+    $btnMute.textContent = muted ? '🔇' : '🔊';
+  };
+
+  renderDashboard();
+})();

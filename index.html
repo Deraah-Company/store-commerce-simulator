@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أكاديمية درعه — نظام التدريب التفاعلي (LMS)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ==================== VIEW 1: MODERN LMS COURSE CARDS ==================== -->
+  <div id="lmsDashboard" class="view-screen active">
+    <header class="lms-nav">
+      <div class="lms-brand">
+        <img src="assets/deraah-logo.png" alt="DERAAH" class="lms-logo-img" />
+        <div class="lms-brand-title">
+          <h1>أكاديمية درعه</h1>
+          <span>محاكي شاشة المعارض • Store Commerce LMS</span>
+        </div>
+      </div>
+
+      <div class="lms-nav-progress">
+        <strong id="navProgressText">0 / 15 مكتمل</strong>
+        <div class="lms-prog-track"><div class="lms-prog-fill" id="navProgressFill" style="width:0%"></div></div>
+      </div>
+    </header>
+
+    <div class="lms-container">
+      <section class="lms-hero">
+        <div>
+          <h2>دورة شاشة المعارض التفاعلية</h2>
+          <p>اختر أي درس لمشاهدة الشرح السريع على النظام الفعلي، ثم اضغط «اختبار» لتطبيقه وإتمامه.</p>
+        </div>
+        <div class="lms-hero-stats">
+          <div class="hero-stat-box">
+            <strong id="statDone">0</strong>
+            <span>مكتمل</span>
+          </div>
+          <div class="hero-stat-box">
+            <strong id="statTotal">15</strong>
+            <span>درس تفاعلي</span>
+          </div>
+          <div class="hero-stat-box">
+            <strong id="statPct">0%</strong>
+            <span>الإنجاز</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="lms-filters" id="trackFilters"></div>
+      <div class="cards-grid" id="cardsGrid"></div>
+    </div>
+  </div>
+
+  <!-- ==================== VIEW 2: FULL-SCREEN SIMULATOR PLAYER ==================== -->
+  <div id="lessonPlayer" class="view-screen">
+    <header class="player-topbar">
+      <div class="player-right">
+        <button class="btn-back" id="btnBackToCards">→ الدروس</button>
+        <span class="player-title" id="playerTitle"></span>
+      </div>
+
+      <div class="player-steps-bar" id="playerStepsBar"></div>
+
+      <div class="player-actions">
+        <button class="btn-lms ghost" id="btnReplay">↻ إعادة</button>
+        <button class="btn-lms green" id="btnExam">✓ اختبار</button>
+        <button class="btn-icon-only" id="btnMute" title="كتم/تشغيل الصوت">🔊</button>
+      </div>
+    </header>
+
+    <div class="sim-stage-wrap">
+      <div class="sc-window" id="scWindow">
+        <div class="sc-win-titlebar">
+          <span>Store Commerce</span>
+          <div class="sc-win-controls"><span>─</span><span>☐</span><span>✕</span></div>
+        </div>
+
+        <div id="scRoot" style="flex:1;display:flex;flex-direction:column;min-height:0;position:relative;overflow:hidden;"></div>
+
+        <!-- Animated Cursor -->
+        <div class="sim-cursor" id="simCursor">
+          <svg viewBox="0 0 28 28" width="32" height="32">
+            <path d="M4 2 L4 23 L10 18 L14 26 L18 24 L14 16 L22 16 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="sim-ripple" id="simRipple"></div>
+
+        <!-- Click-to-Pause HUD during Demo -->
+        <div class="pause-hud" id="pauseHud" style="display:none">
+          <div class="pause-hud-pill">
+            <span class="ico">▶</span>
+            <div style="font-size:15px;font-weight:800">متوقف مؤقتاً</div>
+            <div style="font-size:12px;opacity:.75;margin-top:2px">اضغط في أي مكان للمتابعة</div>
+          </div>
+        </div>
+
+        <!-- Practice Feedback Toast -->
+        <div class="practice-toast" id="practiceToast" style="display:none"></div>
+
+        <!-- Clean End-of-Demo / Test-Passed Overlay -->
+        <div class="sim-overlay-card" id="simOverlay" style="display:none"></div>
+      </div>
+
+      <!-- Minimal Floating Caption Pill -->
+      <div class="floating-caption" id="floatingCaption">
+        <span class="caption-step-num" id="captionBadge">1 / 6</span>
+        <span id="captionText">جاري تشغيل الشرح...</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="simulator.js"></script>
+</body>
+</html>
